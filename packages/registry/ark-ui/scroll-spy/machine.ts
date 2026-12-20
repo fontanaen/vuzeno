@@ -38,7 +38,8 @@ export const machine = createMachine<ScrollSpySchema>({
   },
 
   watch({ track, action, prop }) {
-    track([() => prop("root"), () => prop("offset"), () => prop("orientation")], () => {
+    // `track` only accepts primitives, and its deep equality already treats two distinct elements as equal.
+    track([() => prop("root") != null, () => prop("offset"), () => prop("orientation")], () => {
       action(["scheduleUpdate"]);
     });
   },
