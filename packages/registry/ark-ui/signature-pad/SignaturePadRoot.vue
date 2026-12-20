@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { SignaturePad, type SignaturePadRootEmits, type SignaturePadRootProps } from "@ark-ui/vue/signature-pad";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<SignaturePadRootProps & { class?: HTMLAttributes["class"] }>();

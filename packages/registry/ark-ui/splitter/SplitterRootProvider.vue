@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Splitter, type SplitterRootProviderProps } from "@ark-ui/vue/splitter";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<SplitterRootProviderProps & { class?: HTMLAttributes["class"] }>();

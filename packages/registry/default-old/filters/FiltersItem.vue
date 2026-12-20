@@ -2,7 +2,7 @@
 import { XIcon } from "@lucide/vue";
 import { Button } from "@vuzeno/ui/components/button";
 import { ButtonGroup } from "@vuzeno/ui/components/button-group";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { computed } from "vue";
 import { type FiltersSize, injectFiltersContext, injectFiltersStyleContext } from "./context";
 import FiltersItemField from "./FiltersItemField.vue";

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Marquee, type MarqueeRootProviderProps } from "@ark-ui/vue/marquee";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<MarqueeRootProviderProps & { class?: HTMLAttributes["class"] }>();

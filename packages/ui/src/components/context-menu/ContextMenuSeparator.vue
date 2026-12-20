@@ -3,7 +3,7 @@ import { reactiveOmit } from "@vueuse/core";
 import type { ContextMenuSeparatorProps } from "reka-ui";
 import { ContextMenuSeparator } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<ContextMenuSeparatorProps & { class?: HTMLAttributes["class"] }>();
 

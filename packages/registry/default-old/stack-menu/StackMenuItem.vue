@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useMutationObserver } from "@vueuse/core";
 import { Button } from "@vuzeno/ui/components/button";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { computed, type HTMLAttributes, ref, useTemplateRef } from "vue";
 import { useStackMenuContext } from "./StackMenu.vue";
 import { getItemStyle } from "./utils";

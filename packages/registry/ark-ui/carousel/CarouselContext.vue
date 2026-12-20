@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Carousel } from "@ark-ui/vue/carousel";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<{ class?: HTMLAttributes["class"] }>();

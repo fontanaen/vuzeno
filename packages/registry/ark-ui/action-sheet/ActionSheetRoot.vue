@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { computed, type HTMLAttributes, useId } from "vue";
 import { provideActionSheetContext } from "./context";
 import type { ActionSheetOptionAcceptableValue, OpenChangeDetails } from "./types";

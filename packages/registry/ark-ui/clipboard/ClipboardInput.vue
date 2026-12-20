@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Clipboard } from "@ark-ui/vue/clipboard";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { type InputVariantsProps, inputVariants } from "../input";
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Steps, type StepsContentProps } from "@ark-ui/vue/steps";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<StepsContentProps & { class?: HTMLAttributes["class"] }>();

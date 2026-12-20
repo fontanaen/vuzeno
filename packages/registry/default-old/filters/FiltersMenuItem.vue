@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Checkbox } from "@vuzeno/ui/components/checkbox";
 import { DropdownMenuItem, DropdownMenuPortal, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from "@vuzeno/ui/components/dropdown-menu";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { computed, isVNode, ref } from "vue";
 import { injectFiltersContext } from "./context";
 import type { BaseField } from "./field";

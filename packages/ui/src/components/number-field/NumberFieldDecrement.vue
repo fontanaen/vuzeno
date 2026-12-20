@@ -4,7 +4,7 @@ import { Minus } from "@lucide/vue";
 import type { NumberFieldDecrementProps } from "reka-ui";
 import { NumberFieldDecrement, useForwardProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<NumberFieldDecrementProps & { class?: HTMLAttributes["class"] }>();
 

@@ -3,7 +3,7 @@ import type { CheckboxCheckedChangeDetails } from "@ark-ui/vue/checkbox";
 import { SearchIcon } from "@lucide/vue";
 import { Checkbox } from "@vuzeno/registry/ui/checkbox";
 import { Menu, useMenuFilterCollection } from "@vuzeno/registry/ui/menu";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { computed, type HTMLAttributes, watch } from "vue";
 import { Button } from "../button";
 import { injectFiltersContext } from "./context";

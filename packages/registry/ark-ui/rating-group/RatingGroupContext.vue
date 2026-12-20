@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RatingGroup } from "@ark-ui/vue/rating-group";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<{ class?: HTMLAttributes["class"] }>();

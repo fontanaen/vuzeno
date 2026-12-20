@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { TagsInput } from "@ark-ui/vue/tags-input";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<{ class?: HTMLAttributes["class"] }>();

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { type PolymorphicProps } from "@ark-ui/vue";
 import { Image } from "@vuzeno/registry/ui/image";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { type HTMLAttributes, onMounted, useTemplateRef } from "vue";
 import { injectImageViewerProviderContext } from "./ImageViewerProvider.vue";
 import { useTouchZoom } from "./utils";

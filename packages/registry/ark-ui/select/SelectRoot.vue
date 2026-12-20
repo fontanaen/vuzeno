@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { Select, type SelectRootEmits, type SelectRootProps } from "@ark-ui/vue/select";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<SelectRootProps<T> & { class?: HTMLAttributes["class"] }>();

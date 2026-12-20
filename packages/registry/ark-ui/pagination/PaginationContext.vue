@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Pagination } from "@ark-ui/vue/pagination";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<{ class?: HTMLAttributes["class"] }>();

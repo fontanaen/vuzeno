@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useResizeObserver } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { Primitive, type PrimitiveProps } from "reka-ui";
 import { type CSSProperties, computed, type HTMLAttributes, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 

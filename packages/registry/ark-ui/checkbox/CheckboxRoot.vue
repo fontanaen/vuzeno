@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { Checkbox, type CheckboxRootEmits, type CheckboxRootProps } from "@ark-ui/vue/checkbox";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<CheckboxRootProps & { class?: HTMLAttributes["class"] }>();

@@ -3,7 +3,7 @@ import { reactiveOmit } from "@vueuse/core";
 import type { AccordionContentProps } from "reka-ui";
 import { AccordionContent } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<AccordionContentProps & { class?: HTMLAttributes["class"] }>();
 

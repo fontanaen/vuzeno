@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Collapsible, type CollapsibleTriggerProps } from "@ark-ui/vue/collapsible";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { computed } from "vue";
 

@@ -3,7 +3,7 @@ import { ark, type PolymorphicProps } from "@ark-ui/vue";
 import type { ScrollSpyContext } from "@vuzeno/registry/ui/scroll-spy";
 import { injectScrollSpyContext } from "@vuzeno/registry/ui/scroll-spy";
 import { mergeProps } from "@zag-js/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { computed, type HTMLAttributes, useId } from "vue";
 import { provideTocContext } from "./context";
 import type { ActiveValueChangeDetails, TocIndicatorMode, TocTurn } from "./types";

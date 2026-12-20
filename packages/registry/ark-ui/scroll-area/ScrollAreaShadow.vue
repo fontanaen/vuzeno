@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useScrollAreaContext } from "@ark-ui/vue/scroll-area";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { computed, type HTMLAttributes } from "vue";
 
 const props = defineProps<{

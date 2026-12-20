@@ -2,7 +2,7 @@
 import { Menu, type MenuTriggerItemProps } from "@ark-ui/vue/menu";
 import { ChevronRightIcon } from "@lucide/vue";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<MenuTriggerItemProps & { class?: HTMLAttributes["class"] }>();

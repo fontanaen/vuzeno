@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Input } from "@vuzeno/ui/components/input";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { computed, type HTMLAttributes } from "vue";
 import { type FiltersSize, injectFiltersContext } from "./context";
 import type { TextField } from "./field";

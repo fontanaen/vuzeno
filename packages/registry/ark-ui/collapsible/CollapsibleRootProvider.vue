@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Collapsible, type CollapsibleRootProviderProps } from "@ark-ui/vue/collapsible";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<CollapsibleRootProviderProps & { class?: HTMLAttributes["class"] }>();

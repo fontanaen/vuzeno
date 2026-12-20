@@ -2,7 +2,7 @@
 import { useForwardProps } from "@ark-ui/vue";
 import { JsonTreeView, type JsonTreeViewRootProviderProps } from "@ark-ui/vue/json-tree-view";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { type HTMLAttributes, isRef } from "vue";
 
 const props = defineProps<JsonTreeViewRootProviderProps & { class?: HTMLAttributes["class"] }>();

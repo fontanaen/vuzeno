@@ -3,7 +3,7 @@ import { ark, type PolymorphicProps } from "@ark-ui/vue";
 import { mergeProps } from "@zag-js/core";
 import * as presence from "@zag-js/presence";
 import { normalizeProps, useMachine } from "@zag-js/vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { type ComponentPublicInstance, computed, type HTMLAttributes, ref, watch } from "vue";
 import { injectActionSheetContext } from "./context";
 

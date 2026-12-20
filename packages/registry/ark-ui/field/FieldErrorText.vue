@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Field, type FieldErrorTextProps } from "@ark-ui/vue/field";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<FieldErrorTextProps & { class?: HTMLAttributes["class"] }>();

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ark } from "@ark-ui/vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { toRef } from "vue";
 import { provideAlertContext } from "./context";

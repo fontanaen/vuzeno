@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button } from "@vuzeno/registry/ui/button";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { InputGroupButtonProps } from ".";
 import { inputGroupButtonVariants } from ".";
 

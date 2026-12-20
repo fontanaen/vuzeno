@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useMenuContext } from "@ark-ui/vue/menu";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { type HTMLAttributes, watch } from "vue";
 import { provideMenuFilterContext } from "./menu-filter-context";
 

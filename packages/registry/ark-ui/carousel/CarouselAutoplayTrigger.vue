@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Carousel, type CarouselAutoplayTriggerProps } from "@ark-ui/vue/carousel";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<CarouselAutoplayTriggerProps & { class?: HTMLAttributes["class"] }>();

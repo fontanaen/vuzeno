@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { HoverCard, type HoverCardContentProps } from "@ark-ui/vue/hover-card";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<HoverCardContentProps & { class?: HTMLAttributes["class"] }>();

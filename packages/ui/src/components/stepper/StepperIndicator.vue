@@ -3,7 +3,7 @@ import { reactiveOmit } from "@vueuse/core";
 import type { StepperIndicatorProps } from "reka-ui";
 import { StepperIndicator, useForwardProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<StepperIndicatorProps & { class?: HTMLAttributes["class"] }>();
 

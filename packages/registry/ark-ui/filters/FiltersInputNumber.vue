@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { MinusIcon, PlusIcon } from "@lucide/vue";
 import { NumberInput } from "@vuzeno/registry/ui/number-input";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { type HTMLAttributes } from "vue";
 import { injectFiltersContext } from "./context";
 import type { NumberField as NumberFieldDef } from "./field";

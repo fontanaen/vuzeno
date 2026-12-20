@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { SignaturePad, type SignaturePadRootProviderProps } from "@ark-ui/vue/signature-pad";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<SignaturePadRootProviderProps & { class?: HTMLAttributes["class"] }>();

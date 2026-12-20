@@ -4,7 +4,7 @@ import { X } from "@lucide/vue";
 import type { DialogContentEmits, DialogContentProps } from "reka-ui";
 import { DialogClose, DialogContent, DialogOverlay, DialogPortal, useForwardPropsEmits } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { SheetVariants } from ".";
 import { sheetVariants } from ".";
 

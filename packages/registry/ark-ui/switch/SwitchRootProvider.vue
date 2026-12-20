@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Switch, type SwitchRootProviderProps } from "@ark-ui/vue/switch";
 import { reactiveOmit, toRefs } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { provideSwitchContext, type SwitchSize } from "./context";
 

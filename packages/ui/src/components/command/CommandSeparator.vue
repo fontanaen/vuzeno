@@ -3,7 +3,7 @@ import { reactiveOmit } from "@vueuse/core";
 import type { SeparatorProps } from "reka-ui";
 import { Separator } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<SeparatorProps & { class?: HTMLAttributes["class"] }>();
 

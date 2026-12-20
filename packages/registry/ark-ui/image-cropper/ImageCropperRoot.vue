@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { ImageCropper, type ImageCropperRootEmits, type ImageCropperRootProps } from "@ark-ui/vue/image-cropper";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<ImageCropperRootProps & { class?: HTMLAttributes["class"] }>();

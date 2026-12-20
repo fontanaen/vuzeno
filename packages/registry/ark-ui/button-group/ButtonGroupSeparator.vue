@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { reactiveOmit } from "@vueuse/core";
 import { Separator } from "@vuzeno/registry/ui/separator";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = withDefaults(

@@ -3,7 +3,7 @@ import { reactiveOmit } from "@vueuse/core";
 import type { DropdownMenuItemProps } from "reka-ui";
 import { DropdownMenuItem, useForwardProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<DropdownMenuItemProps & { class?: HTMLAttributes["class"]; inset?: boolean }>();
 

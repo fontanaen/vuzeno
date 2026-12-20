@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Timer, type TimerAreaProps } from "@ark-ui/vue/timer";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<TimerAreaProps & { class?: HTMLAttributes["class"] }>();

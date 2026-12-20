@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { QrCode, type QrCodeDownloadTriggerProps } from "@ark-ui/vue/qr-code";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<QrCodeDownloadTriggerProps & { class?: HTMLAttributes["class"] }>();

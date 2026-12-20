@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Menu, type MenuContextTriggerProps } from "@ark-ui/vue/menu";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<MenuContextTriggerProps & { class?: HTMLAttributes["class"] }>();

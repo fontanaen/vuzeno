@@ -4,7 +4,7 @@ import { ChevronDown } from "@lucide/vue";
 import type { AccordionTriggerProps } from "reka-ui";
 import { AccordionHeader, AccordionTrigger } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<AccordionTriggerProps & { class?: HTMLAttributes["class"] }>();
 

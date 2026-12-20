@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { ComboboxLabel } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 

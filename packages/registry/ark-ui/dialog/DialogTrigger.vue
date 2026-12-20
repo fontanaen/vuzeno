@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Dialog, type DialogTriggerProps } from "@ark-ui/vue/dialog";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<DialogTriggerProps & { class?: HTMLAttributes["class"] }>();

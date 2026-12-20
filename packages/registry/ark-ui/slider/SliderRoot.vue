@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { Slider, type SliderRootEmits, type SliderRootProps } from "@ark-ui/vue/slider";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<SliderRootProps & { class?: HTMLAttributes["class"] }>();

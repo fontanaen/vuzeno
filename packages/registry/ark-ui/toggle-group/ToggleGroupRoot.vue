@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { ToggleGroup, type ToggleGroupRootEmits, type ToggleGroupRootProps } from "@ark-ui/vue/toggle-group";
 import { reactiveOmit, toRefs } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { provideToggleGroupContext } from "./context";
 import { type ToggleGroupVariantsProps, toggleGroupRootVariants } from "./variants";

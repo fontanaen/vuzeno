@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { RadioGroup, type RadioGroupItemProps } from "@ark-ui/vue/radio-group";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<RadioGroupItemProps & { class?: HTMLAttributes["class"] }>();

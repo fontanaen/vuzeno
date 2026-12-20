@@ -2,7 +2,7 @@
 import { Checkbox, type CheckboxIndicatorProps } from "@ark-ui/vue/checkbox";
 import { CheckIcon, MinusIcon } from "@lucide/vue";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<CheckboxIndicatorProps & { class?: HTMLAttributes["class"] }>();

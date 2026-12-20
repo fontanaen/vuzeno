@@ -3,7 +3,7 @@ import { reactiveOmit } from "@vueuse/core";
 import type { ScrollAreaScrollbarProps } from "reka-ui";
 import { ScrollAreaScrollbar, ScrollAreaThumb } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = withDefaults(defineProps<ScrollAreaScrollbarProps & { class?: HTMLAttributes["class"] }>(), {
   orientation: "vertical",

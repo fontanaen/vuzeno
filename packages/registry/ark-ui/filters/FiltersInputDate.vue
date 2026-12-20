@@ -2,7 +2,7 @@
 import { CalendarDate, type DateValue, getLocalTimeZone } from "@internationalized/date";
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "@lucide/vue";
 import { DatePicker } from "@vuzeno/registry/ui/date-picker";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { computed } from "vue";
 import { Button } from "../button";
 import { injectFiltersContext } from "./context";

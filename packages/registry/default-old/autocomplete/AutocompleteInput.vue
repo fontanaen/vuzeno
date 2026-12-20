@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { ComboboxInputEmits, ComboboxInputProps } from "reka-ui";
 import { ComboboxInput, useForwardPropsEmits } from "reka-ui";
 import type { HTMLAttributes } from "vue";

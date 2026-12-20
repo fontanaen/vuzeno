@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { NumberInput, type NumberInputRootEmits, type NumberInputRootProps } from "@ark-ui/vue/number-input";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<NumberInputRootProps & { class?: HTMLAttributes["class"] }>();

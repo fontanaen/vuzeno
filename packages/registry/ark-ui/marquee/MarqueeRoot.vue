@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { Marquee, type MarqueeRootEmits, type MarqueeRootProps } from "@ark-ui/vue/marquee";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<MarqueeRootProps & { class?: HTMLAttributes["class"] }>();

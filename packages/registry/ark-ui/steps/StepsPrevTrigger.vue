@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Steps, type StepsPrevTriggerProps } from "@ark-ui/vue/steps";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 interface Props extends StepsPrevTriggerProps {

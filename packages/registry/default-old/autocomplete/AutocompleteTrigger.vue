@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ComboboxTrigger } from "@vuzeno/ui/components/combobox";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { ComboboxTriggerProps } from "reka-ui";
 import { useForwardProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";

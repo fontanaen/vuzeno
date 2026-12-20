@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { CheckIcon, ChevronsUpDownIcon } from "@lucide/vue";
 import { Menu, useMenuFilterCollection } from "@vuzeno/registry/ui/menu";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { type CountryCode, getCountries, getCountryCallingCode } from "libphonenumber-js";
 import { computed, watch } from "vue";
 import { Button } from "../button";

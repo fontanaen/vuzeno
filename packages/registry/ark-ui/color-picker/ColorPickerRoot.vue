@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { ColorPicker, type ColorPickerRootEmits, type ColorPickerRootProps } from "@ark-ui/vue/color-picker";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<ColorPickerRootProps & { class?: HTMLAttributes["class"] }>();

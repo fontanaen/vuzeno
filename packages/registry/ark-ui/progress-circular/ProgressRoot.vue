@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { Progress, type ProgressRootEmits, type ProgressRootProps } from "@ark-ui/vue/progress";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<ProgressRootProps & { class?: HTMLAttributes["class"] }>();

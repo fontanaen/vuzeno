@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { Tabs, type TabsRootEmits, type TabsRootProps } from "@ark-ui/vue/tabs";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<TabsRootProps & { class?: HTMLAttributes["class"] }>();

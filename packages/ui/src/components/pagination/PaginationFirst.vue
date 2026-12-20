@@ -6,7 +6,7 @@ import { PaginationFirst, useForwardProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 import type { ButtonVariants } from "#/components/button";
 import { buttonVariants } from "#/components/button";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = withDefaults(
   defineProps<

@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { Dialog, type DialogRootEmits, type DialogRootProps } from "@ark-ui/vue/dialog";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<DialogRootProps & { class?: HTMLAttributes["class"] }>();

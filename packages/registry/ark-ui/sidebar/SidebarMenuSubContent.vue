@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Collapsible } from "@vuzeno/registry/ui/collapsible";
 import { Menu } from "@vuzeno/registry/ui/menu";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { computed } from "vue";
 import { injectSidebarMenuSubContext } from "./menusub-context";

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Drawer, type DrawerTriggerProps } from "@ark-ui/vue/drawer";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 interface Props extends DrawerTriggerProps {

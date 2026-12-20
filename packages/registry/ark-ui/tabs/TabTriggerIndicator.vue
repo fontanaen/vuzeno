@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Tabs, type TabTriggerProps } from "@ark-ui/vue/tabs";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<TabTriggerProps & { class?: HTMLAttributes["class"] }>();

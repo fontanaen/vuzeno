@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Progress, type ProgressRootProviderProps } from "@ark-ui/vue/progress";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<ProgressRootProviderProps & { class?: HTMLAttributes["class"] }>();

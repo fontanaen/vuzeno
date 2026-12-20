@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Popover, type PopoverIndicatorProps } from "@ark-ui/vue/popover";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<PopoverIndicatorProps & { class?: HTMLAttributes["class"] }>();

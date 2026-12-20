@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { Toggle, type ToggleRootEmits, type ToggleRootProps } from "@ark-ui/vue/toggle";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { type ToggleVariantsProps, toggleVariants } from "./variants";
 

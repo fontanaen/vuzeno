@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Marquee, type MarqueeEdgeProps } from "@ark-ui/vue/marquee";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<MarqueeEdgeProps & { class?: HTMLAttributes["class"] }>();

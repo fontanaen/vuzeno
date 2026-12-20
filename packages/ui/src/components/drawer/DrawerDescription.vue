@@ -3,7 +3,7 @@ import { reactiveOmit } from "@vueuse/core";
 import type { DrawerDescriptionProps } from "vaul-vue";
 import { DrawerDescription } from "vaul-vue";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<DrawerDescriptionProps & { class?: HTMLAttributes["class"] }>();
 

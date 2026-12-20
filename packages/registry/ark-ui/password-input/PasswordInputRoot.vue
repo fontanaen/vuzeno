@@ -14,7 +14,7 @@ export const [providePasswordInputContext, injectPasswordInputContext] = createC
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { PasswordInput, type PasswordInputRootProps } from "@ark-ui/vue/password-input";
 import { reactiveOmit, toRefs } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { type InputVariantsProps } from "../input";
 import { InputGroup } from "../input-group";

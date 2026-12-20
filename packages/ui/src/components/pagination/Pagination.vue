@@ -3,7 +3,7 @@ import { reactiveOmit } from "@vueuse/core";
 import type { PaginationRootEmits, PaginationRootProps } from "reka-ui";
 import { PaginationRoot, useForwardPropsEmits } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<
   PaginationRootProps & {

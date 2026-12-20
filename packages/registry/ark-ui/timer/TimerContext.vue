@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Timer } from "@ark-ui/vue/timer";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<{ class?: HTMLAttributes["class"] }>();

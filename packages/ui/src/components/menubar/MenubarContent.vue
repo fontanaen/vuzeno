@@ -3,7 +3,7 @@ import { reactiveOmit } from "@vueuse/core";
 import type { MenubarContentProps } from "reka-ui";
 import { MenubarContent, MenubarPortal, useForwardProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = withDefaults(defineProps<MenubarContentProps & { class?: HTMLAttributes["class"] }>(), {
   align: "start",

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { SegmentGroup } from "@ark-ui/vue/segment-group";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<{ class?: HTMLAttributes["class"] }>();

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Avatar, type AvatarRootProviderProps } from "@ark-ui/vue/avatar";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 interface Props extends AvatarRootProviderProps {

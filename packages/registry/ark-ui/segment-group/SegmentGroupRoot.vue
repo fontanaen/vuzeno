@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { SegmentGroup, type SegmentGroupRootEmits, type SegmentGroupRootProps } from "@ark-ui/vue/segment-group";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = withDefaults(defineProps<SegmentGroupRootProps & { class?: HTMLAttributes["class"] }>(), {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ScrollArea, type ScrollAreaContentProps } from "@ark-ui/vue/scroll-area";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<ScrollAreaContentProps & { class?: HTMLAttributes["class"] }>();

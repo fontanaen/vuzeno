@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { PinInput, type PinInputRootEmits, type PinInputRootProps } from "@ark-ui/vue/pin-input";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<PinInputRootProps & { class?: HTMLAttributes["class"] }>();

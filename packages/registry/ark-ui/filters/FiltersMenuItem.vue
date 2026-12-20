@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Checkbox } from "@vuzeno/registry/ui/checkbox";
 import { Menu, useMenuFilterCollection } from "@vuzeno/registry/ui/menu";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { computed, watch } from "vue";
 import { injectFiltersContext } from "./context";
 import FiltersOptionRender from "./FiltersOptionRender.vue";

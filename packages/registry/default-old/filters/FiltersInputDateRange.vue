@@ -4,7 +4,7 @@ import { CalendarIcon } from "@lucide/vue";
 import { Button } from "@vuzeno/ui/components/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@vuzeno/ui/components/popover";
 import { RangeCalendar } from "@vuzeno/ui/components/range-calendar";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { DateRange } from "reka-ui";
 import { injectFiltersContext } from "./context";
 import type { DateField } from "./field";

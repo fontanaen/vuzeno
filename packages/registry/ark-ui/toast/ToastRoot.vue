@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Toast, useToastContext } from "@ark-ui/vue/toast";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { toastVariants } from "./variants";
 

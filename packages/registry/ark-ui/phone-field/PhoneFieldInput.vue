@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { watchImmediate } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { CountryCode } from "libphonenumber-js";
 import { type HTMLAttributes, ref } from "vue";
 import { InputGroup } from "../input-group";

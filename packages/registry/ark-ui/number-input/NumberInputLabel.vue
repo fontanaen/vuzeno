@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { NumberInput } from "@ark-ui/vue/number-input";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<{ class?: HTMLAttributes["class"] }>();

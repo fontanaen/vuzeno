@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { Editable, type EditableRootEmits, type EditableRootProps } from "@ark-ui/vue/editable";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<EditableRootProps & { class?: HTMLAttributes["class"] }>();

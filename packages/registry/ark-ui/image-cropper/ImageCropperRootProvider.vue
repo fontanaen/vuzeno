@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ImageCropper, type ImageCropperRootProviderProps } from "@ark-ui/vue/image-cropper";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<ImageCropperRootProviderProps & { class?: HTMLAttributes["class"] }>();

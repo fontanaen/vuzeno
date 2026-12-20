@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Switch, type SwitchLabelProps } from "@ark-ui/vue/switch";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { injectSwitchContext } from "./context";
 import { switchLabelVariants } from "./variants";

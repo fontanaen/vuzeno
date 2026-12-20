@@ -2,7 +2,7 @@
 import { ark } from "@ark-ui/vue";
 import { FieldInput, type FieldInputProps, useFieldContext } from "@ark-ui/vue/field";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { computed, type HTMLAttributes } from "vue";
 import { type InputVariantsProps, inputVariants } from "../input";
 

@@ -2,7 +2,7 @@
 import type { LabelProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 import { Label } from "#/components/label";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { useFormField } from "./useFormField";
 
 const props = defineProps<LabelProps & { class?: HTMLAttributes["class"] }>();

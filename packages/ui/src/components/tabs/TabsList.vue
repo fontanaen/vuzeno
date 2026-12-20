@@ -3,7 +3,7 @@ import { reactiveOmit } from "@vueuse/core";
 import type { TabsListProps } from "reka-ui";
 import { TabsList } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<TabsListProps & { class?: HTMLAttributes["class"] }>();
 

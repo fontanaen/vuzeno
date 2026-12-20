@@ -2,7 +2,7 @@
 import { ark } from "@ark-ui/vue";
 import { AngleSlider, type AngleSliderThumbProps } from "@ark-ui/vue/angle-slider";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<AngleSliderThumbProps & { class?: HTMLAttributes["class"] }>();

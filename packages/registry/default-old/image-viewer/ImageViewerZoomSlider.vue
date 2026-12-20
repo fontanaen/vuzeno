@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useElementBounding, usePointerSwipe, useThrottleFn, watchThrottled } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { type HTMLAttributes, onMounted, ref, useTemplateRef } from "vue";
 import { injectImageViewerProviderContext } from "./ImageViewerProvider.vue";
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { WithClassAsProps } from "./interface";
 import { useCarousel } from "./useCarousel";
 

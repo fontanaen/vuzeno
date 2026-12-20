@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { SegmentGroup, type SegmentGroupRootProviderProps } from "@ark-ui/vue/segment-group";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<SegmentGroupRootProviderProps & { class?: HTMLAttributes["class"] }>();

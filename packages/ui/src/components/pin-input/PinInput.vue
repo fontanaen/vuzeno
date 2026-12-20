@@ -3,7 +3,7 @@ import { reactiveOmit } from "@vueuse/core";
 import type { PinInputRootEmits, PinInputRootProps } from "reka-ui";
 import { PinInputRoot, useForwardPropsEmits } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = withDefaults(defineProps<PinInputRootProps<Type> & { class?: HTMLAttributes["class"] }>(), {
   modelValue: () => [],
