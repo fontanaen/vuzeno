@@ -8,10 +8,18 @@
   },
   "scripts": {
     "build": "shadcn-vue build --output ../../apps/docs/public/r",
+    "test": "bun tests/build.ts && bun test --parallel=4 --no-isolate --timeout=15000",
+    "test:watch": "bun tests/watch.ts",
     "generate:ark-ui": "bun run scripts/generate-ark-ui.ts"
   },
   "devDependencies": {
-    "@types/bun": "catalog:"
+    "@tanstack/vue-virtual": "^3.14.4",
+    "@types/bun": "catalog:",
+    "@vuzeno/tailwind-config": "workspace:*",
+    "axe-core": "4.14.1",
+    "bun-plugin-tailwind": "0.1.2",
+    "flashwright": "1.64.1-flashwright.16",
+    "tailwindcss": "catalog:"
   },
   "peerDependencies": {
     "typescript": "^5 || ^6"

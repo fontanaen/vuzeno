@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ark, type PolymorphicProps } from "@ark-ui/vue";
-import { useResizeObserver } from "@vueuse/core";
+import { useMounted, useResizeObserver } from "@vueuse/core";
 import { mergeProps } from "@zag-js/core";
 import { cn } from "cn";
 import { computed, type HTMLAttributes, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from "vue";
@@ -224,8 +224,11 @@ async function updateGeometry() {
   }
 }
 
+// The getter also runs in setup, and so on the server, where there is no document to look the list up in.
+const isMounted = useMounted();
+
 useResizeObserver(
-  () => toc.value.getListEl(),
+  () => (isMounted.value ? toc.value.getListEl() : null),
   () => {
     updateGeometry();
   },
@@ -237,7 +240,7 @@ watch(
     await nextTick();
     await updateGeometry();
   },
-  { flush: "post", immediate: true },
+  { flush: "post" },
 );
 
 const frame = ref(0);

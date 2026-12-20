@@ -1,0 +1,39 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  components:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      # The runner comes with Node, and tools such as Nuxt ask for it. This runs them on Bun, install scripts included.
+      - name: Use Bun as Node
+        run: |
+          mkdir -p "$RUNNER_TEMP/bun-as-node"
+          ln -s "$(command -v bun)" "$RUNNER_TEMP/bun-as-node/node"
+          echo "$RUNNER_TEMP/bun-as-node" >> "$GITHUB_PATH"
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Install Chromium
+        run: bunx playwright install --with-deps --only-shell chromium
+        working-directory: packages/registry
+      - name: Test components
+        run: bun run test

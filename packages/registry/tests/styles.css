@@ -1,0 +1,14 @@
+/* biome-ignore-all lint/complexity/noImportantStyles: these rules must win over every component style */
+@import "@vuzeno/tailwind-config/style.css";
+
+@source "../ark-ui";
+
+/* Enter and exit animations finish at once. `animationend` still fires, so presence logic runs as in production. */
+*,
+*::before,
+*::after {
+  animation-delay: 0s !important;
+  animation-duration: 0s !important;
+  transition-delay: 0s !important;
+  transition-duration: 0s !important;
+}

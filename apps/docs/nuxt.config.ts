@@ -34,6 +34,16 @@ export default defineNuxtConfig({
     },
   ],
 
+  hooks: {
+    // The preview components glob every registry example, so each page with a preview would get a
+    // prefetch link for all of them (about 1,300). Examples still load on demand.
+    "build:manifest": (manifest) => {
+      for (const chunk of Object.values(manifest)) {
+        chunk.dynamicImports = chunk.dynamicImports?.filter((id) => !/\/registry\/ark-ui\/[^/]+\/examples\//.test(id));
+      }
+    },
+  },
+
   css: ["~/assets/main.css"],
 
   build: {
