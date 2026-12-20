@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { TerminalIcon } from "@lucide/vue";
+import { useMounted } from "@vueuse/core";
 import { Tabs } from "@vuzeno/registry/ui/tabs";
 
 const props = defineProps<{
@@ -23,8 +24,19 @@ const INSTALL_PREFIXES: Record<(typeof PACKAGE_MANAGERS)[number], string> = {
   pnpm: "pnpm add",
 };
 
-const packageManager = useCookie<(typeof PACKAGE_MANAGERS)[number]>("packageManager", {
-  default: () => "bun",
+const DEFAULT_PACKAGE_MANAGER = "bun";
+
+const savedPackageManager = useCookie<(typeof PACKAGE_MANAGERS)[number]>("packageManager", {
+  default: () => DEFAULT_PACKAGE_MANAGER,
+});
+
+// Pages are prerendered without cookies: hydrate with the default, then apply the saved choice.
+const isMounted = useMounted();
+const packageManager = computed({
+  get: () => (isMounted.value ? savedPackageManager.value : DEFAULT_PACKAGE_MANAGER),
+  set: (value) => {
+    savedPackageManager.value = value;
+  },
 });
 
 function getCommand(packageManager: (typeof PACKAGE_MANAGERS)[number]) {
