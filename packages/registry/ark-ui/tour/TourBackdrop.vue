@@ -9,7 +9,7 @@ const props = defineProps<{ class?: HTMLAttributes["class"] }>();
 <template>
   <Tour.Backdrop
     :class="cn(
-      '[--z-index:2] z-(--z-index) bg-black/50',
+      '[--tour-z-index:50] z-[calc(var(--tour-z-index)+var(--tour-layer))] bg-black/50',
       props.class,
     )"
     data-slot="tour-backdrop"
