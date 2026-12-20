@@ -14,12 +14,13 @@ export function connect<T extends PropTypes>(service: Service<DialogCallerSchema
       throw new Error("[DialogCaller] DialogCaller.Host is not mounted. Add <DialogCaller.Host /> to your app root.");
     }
 
-    return new Promise((settle) => {
+    return new Promise<TResult>((settle) => {
       send({
         type: "CALL",
         registration,
         props: callProps,
-        settle,
+        // The machine stores calls of every result type, so `TResult` is only known here.
+        settle: (value) => settle(value as TResult),
       });
     });
   }

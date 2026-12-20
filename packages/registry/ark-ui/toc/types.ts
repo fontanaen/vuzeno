@@ -63,7 +63,7 @@ export type TocProps = DirectionProperty &
 type PropsWithDefault = "turn" | "indicator" | "defaultActiveValue";
 
 export type TocSchema = {
-  props: RequiredBy<TocProps, PropsWithDefault | "id">;
+  props: RequiredBy<TocProps, PropsWithDefault>;
   state: "idle";
   context: {
     activeValue: string;

@@ -79,7 +79,7 @@ export type DialogCallerProps = DirectionProperty &
 type PropsWithDefault = "defaultExitDuration";
 
 export type DialogCallerSchema = {
-  props: RequiredBy<DialogCallerProps, PropsWithDefault | "id">;
+  props: RequiredBy<DialogCallerProps, PropsWithDefault>;
   state: "unmounted" | "mounted";
   context: {
     stack: DialogCallerCallEntry[];
