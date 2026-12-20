@@ -7,7 +7,7 @@ export interface InputGroupInputProps extends InputVariantsProps {
   class?: HTMLAttributes["class"];
 }
 
-const modelValue = defineModel<string | number>({ default: (props) => props.defaultValue });
+const modelValue = defineModel<string | number>({ default: (props: { defaultValue?: string | number }) => props.defaultValue! });
 
 const props = defineProps<InputGroupInputProps>();
 </script>

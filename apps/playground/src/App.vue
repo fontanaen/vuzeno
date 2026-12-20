@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Moon, Sun } from "@lucide/vue";
 import { Button } from "@vuzeno/ui/components/button";
 import {
   Sidebar,
@@ -16,7 +17,6 @@ import {
   SidebarTrigger,
 } from "@vuzeno/ui/components/sidebar";
 import { Toaster } from "@vuzeno/ui/components/sonner";
-import { Moon, Sun } from "@lucide/vue";
 import { RouterLink } from "vue-router";
 import { useTheme } from "./composables/useDark";
 
@@ -29,11 +29,11 @@ const navItems = [
   { label: "Image", to: { name: "components.image" } },
   { label: "Phone Field", to: { name: "components.phone-field" } },
   { label: "Resize Motion", to: { name: "components.resize-motion" } },
-  { label: "Time Field", to: { name: "components.time-field" } },
-  { label: "Password Field", to: { name: "components.password-field" } },
+  { label: "Date Input", to: { name: "components.date-input" } },
+  { label: "Password Input", to: { name: "components.password-input" } },
   { label: "Action Sheet", to: { name: "components.action-sheet" } },
   { label: "Menu", to: { name: "components.menu" } },
-];
+] as const;
 </script>
 
 <template>
@@ -56,8 +56,8 @@ const navItems = [
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem v-for="item in navItems" :key="item.label">
-                <SidebarMenuButton :as="RouterLink" :to="item.to">
-                  <span>{{ item.label }}</span>
+                <SidebarMenuButton as-child>
+                  <RouterLink :to="item.to">{{ item.label }}</RouterLink>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>

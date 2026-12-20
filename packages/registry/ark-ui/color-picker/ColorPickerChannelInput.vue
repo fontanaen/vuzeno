@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ColorPicker, type ColorPickerChannelInputProps } from "@ark-ui/vue/color-picker";
-import { reactiveOmit } from "@vueuse/core";
 import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 

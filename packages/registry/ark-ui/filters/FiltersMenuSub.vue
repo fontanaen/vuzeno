@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { Menu } from "@vuzeno/registry/ui/menu";
 import { injectFiltersContext } from "./context";
-import FiltersMenuItem from "./FiltersMenuItem.vue";
 import FiltersMenuList from "./FiltersMenuList.vue";
 import { type FieldSubmenu } from "./field";
 import { filtersMenuItemVariants } from "./variants";

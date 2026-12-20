@@ -1,12 +1,9 @@
 <script setup lang="ts">
 import { Menu, type MenuItemGroupLabelProps } from "@ark-ui/vue/menu";
-import { reactiveOmit } from "@vueuse/core";
 import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<MenuItemGroupLabelProps & { class?: HTMLAttributes["class"] }>();
-
-const itemGroupLabelProps = reactiveOmit(props, "class");
 </script>
 
 <template>

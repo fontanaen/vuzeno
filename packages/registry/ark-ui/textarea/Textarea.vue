@@ -8,7 +8,7 @@ interface Props {
   defaultValue?: string | number;
 }
 
-const modelValue = defineModel<string | number>({ default: (props) => props.defaultValue });
+const modelValue = defineModel<string | number>({ default: (props) => props.defaultValue! });
 
 const props = defineProps<Props>();
 </script>

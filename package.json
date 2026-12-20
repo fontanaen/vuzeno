@@ -44,7 +44,7 @@
     "@biomejs/biome": "2.6.11",
     "@types/bun": "catalog:",
     "husky": "^9.1.7",
-    "typescript": "6.0.2",
+    "typescript": "6.0.3",
     "wrangler": "^4.113.0"
   },
   "dependencies": {

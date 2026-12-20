@@ -29,7 +29,11 @@ const steps = ref([
 const container = ref<HTMLDivElement>();
 
 function animateHeight(element: HTMLDivElement) {
-  const inner = element.querySelector(".inner");
+  const inner = element.querySelector<HTMLElement>(".inner");
+
+  if (!inner) {
+    return;
+  }
 
   const observer = new ResizeObserver((entries) => {
     const newHeight = entries[0]?.contentRect.height ?? 0;
@@ -37,7 +41,7 @@ function animateHeight(element: HTMLDivElement) {
   });
 
   // Init
-  element.style.height = `${inner?.offsetHeight ?? 0}px`;
+  element.style.height = `${inner.offsetHeight}px`;
   element.style.transition = "height 300ms ease";
   // element.style.overflow = "hidden";
   element.style.overflow = "auto";

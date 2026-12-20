@@ -1,14 +1,8 @@
 <script setup lang="ts">
-import { CalendarDate, type DateValue, getLocalTimeZone } from "@internationalized/date";
-import { CalendarIcon } from "@lucide/vue";
-import { cn } from "cn";
-import { Button } from "../button";
+import { CalendarDate, type DateValue } from "@internationalized/date";
 import { DatePicker } from "../date-picker";
-import { Popover } from "../popover";
-import { injectFiltersContext } from "./context";
 import type { DateField } from "./field";
-import { type FilterRangeValue, isFilterRangeValue } from "./filter";
-import { filtersControlVariants } from "./variants";
+import type { FilterRangeValue } from "./filter";
 
 type DateRange = {
   start?: DateValue;
@@ -30,7 +24,7 @@ function onDateRangeChange(dates?: DateRange) {
 
 <template>
   <DatePicker.Root 
-    :model-value="[value?.start, value?.end]" 
+    :model-value="[value?.start!, value?.end!]" 
     selection-mode="range" 
     :max-selected-dates="3" 
     inline

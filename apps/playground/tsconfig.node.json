@@ -22,5 +22,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["vite.config.ts", "typed-router.d.ts"]
+  "include": ["vite.config.ts"]
 }
