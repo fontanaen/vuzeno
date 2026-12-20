@@ -1,7 +1,6 @@
 ---
 title: Kbd
 description: Vue kbd element to display keyboard shortcuts and key combinations in docs and command UIs.
-tag: new
 ---
 
 ::component-preview

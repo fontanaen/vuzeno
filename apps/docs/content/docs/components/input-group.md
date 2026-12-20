@@ -1,7 +1,6 @@
 ---
 title: Input Group
 description: Vue input group to compose inputs with addons, prefix or suffix text, and inline action buttons.
-tag: new
 ---
 
 ::component-preview

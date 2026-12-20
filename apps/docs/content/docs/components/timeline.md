@@ -1,7 +1,6 @@
 ---
 title: Timeline
 description: Vue timeline for sequential events with items, markers, and content in vertical or horizontal layouts.
-tag: new
 ---
 
 ::component-preview

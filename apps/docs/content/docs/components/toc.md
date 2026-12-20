@@ -1,7 +1,6 @@
 ---
 title: Toc
 description: Table of contents with a rail indicator — continuous, sharp diagonals, or rounded S-curves that follow nested items.
-tag: new
 ---
 
 ::component-preview

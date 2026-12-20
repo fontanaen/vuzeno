@@ -1,7 +1,6 @@
 ---
 title: Separator
 description: Vue separator to visually or semantically divide sections of content and menus.
-tag: new
 ---
 
 ::component-preview

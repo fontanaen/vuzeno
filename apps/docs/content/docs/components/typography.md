@@ -1,7 +1,6 @@
 ---
 title: Typography
 description: Vue typography styles for headings, paragraphs, lists, and prose with responsive defaults.
-tag: new
 links:
   api: https://ark-ui.com/docs/guides/composition
 ---

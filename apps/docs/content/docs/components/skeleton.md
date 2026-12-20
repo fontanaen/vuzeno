@@ -1,7 +1,6 @@
 ---
 title: Skeleton
 description: Vue skeleton placeholder that reserves layout space while content or data is loading.
-tag: new
 ---
 
 ::component-preview

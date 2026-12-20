@@ -1,7 +1,6 @@
 ---
 title: Image
 description: Vue image component with loading states and fallback support for reliable media rendering.
-tag: new
 ---
 
 ::component-preview

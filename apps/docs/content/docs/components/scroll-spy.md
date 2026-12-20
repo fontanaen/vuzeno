@@ -1,7 +1,6 @@
 ---
 title: ScrollSpy
 description: Track which section is in view and share the active value with navigation like Toc.
-tag: new
 ---
 
 ::component-preview

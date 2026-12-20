@@ -1,7 +1,6 @@
 ---
 title: Alert
 description: Vue alert callout to highlight important status, warnings, errors, or success messages in your UI.
-tag: new
 ---
 
 ::component-preview

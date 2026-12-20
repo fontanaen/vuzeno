@@ -1,7 +1,6 @@
 ---
 title: PhoneField
 description: Vue phone number input with country selector, libphonenumber validation, and E.164 output.
-tag: new
 ---
 
 ::component-preview

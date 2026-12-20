@@ -1,7 +1,6 @@
 ---
 title: Rating Group
 description: Vue rating group for star or score selection in reviews, feedback, and preference forms.
-tag: new
 links:
   api: https://ark-ui.com/vue/docs/components/rating-group
 ---

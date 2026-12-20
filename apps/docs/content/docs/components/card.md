@@ -1,7 +1,6 @@
 ---
 title: Card
 description: Vue card layout with composable header, content, and footer sections for grouping related UI.
-tag: new
 ---
 
 ::component-preview

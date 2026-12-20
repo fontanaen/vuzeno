@@ -1,7 +1,6 @@
 ---
 title: Sidebar
 description: Vue sidebar layout with responsive drawer, icon collapse, and hover flyout submenus for app navigation.
-tag: new
 ---
 
 ::component-preview

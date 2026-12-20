@@ -1,7 +1,6 @@
 ---
 title: Breadcrumb
 description: Vue breadcrumb navigation that shows the path to the current page with hierarchical links.
-tag: new
 ---
 
 ::component-preview

@@ -1,7 +1,6 @@
 ---
 title: File Upload
 description: Vue file upload for drag-and-drop or browse selection of single or multiple files with item previews.
-tag: new
 links:
   api: https://ark-ui.com/vue/docs/components/file-upload
 ---

@@ -1,7 +1,6 @@
 ---
 title: Empty
 description: Vue empty state with header, media, and actions for zero-data, error, or onboarding screens.
-tag: new
 ---
 
 ::component-preview

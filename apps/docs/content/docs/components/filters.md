@@ -1,7 +1,6 @@
 ---
 title: Filters
 description: Vue filter builder with typed fields, operators, and chips to narrow lists and data tables.
-tag: new
 ---
 
 ::component-preview

@@ -1,7 +1,6 @@
 ---
 title: ActionSheet
 description: Vue bottom sheet action dialog with a promise-based API for picking an option on mobile and desktop.
-tag: new
 ---
 
 ::component-preview

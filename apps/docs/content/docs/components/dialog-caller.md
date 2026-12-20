@@ -1,7 +1,6 @@
 ---
 title: DialogCaller
 description: Vue dialog caller to open components programmatically with a promise-based stack API.
-tag: new
 ---
 
 ::component-preview

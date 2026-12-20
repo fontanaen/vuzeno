@@ -1,7 +1,6 @@
 ---
 title: Textarea
 description: Vue textarea for multi-line text entry with size variants for comments, notes, and forms.
-tag: new
 ---
 
 ::component-preview
