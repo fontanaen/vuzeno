@@ -6,7 +6,7 @@
     "build": "shadcn-vue build --cwd ../registry --output ../../apps/docs/public/r && bun run ./src/fix-registry-import.ts"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "catalog:"
   },
   "peerDependencies": {
     "typescript": "^5"
