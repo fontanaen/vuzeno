@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { RatingGroup, type RatingGroupRootProviderProps } from "@ark-ui/vue/rating-group";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<RatingGroupRootProviderProps & { class?: HTMLAttributes["class"] }>();

@@ -4,7 +4,7 @@ import { ChevronUp } from "@lucide/vue";
 import type { SelectScrollUpButtonProps } from "reka-ui";
 import { SelectScrollUpButton, useForwardProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<SelectScrollUpButtonProps & { class?: HTMLAttributes["class"] }>();
 

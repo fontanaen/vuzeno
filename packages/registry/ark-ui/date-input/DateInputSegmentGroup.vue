@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useFieldContext } from "@ark-ui/vue";
 import { DateInput } from "@ark-ui/vue/date-input";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { inputVariants } from "../input";
 

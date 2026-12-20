@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Accordion, type AccordionRootProviderProps } from "@ark-ui/vue/accordion";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<AccordionRootProviderProps & { class?: HTMLAttributes["class"] }>();

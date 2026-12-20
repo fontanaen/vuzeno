@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { Pagination, type PaginationRootEmits, type PaginationRootProps } from "@ark-ui/vue/pagination";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<PaginationRootProps & { class?: HTMLAttributes["class"] }>();

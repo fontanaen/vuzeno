@@ -5,7 +5,7 @@ import { Button } from "@vuzeno/registry/ui/button";
 import { Menu } from "@vuzeno/registry/ui/menu";
 import { ScrollSpy } from "@vuzeno/registry/ui/scroll-spy";
 import { Toc } from "@vuzeno/registry/ui/toc";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = withDefaults(

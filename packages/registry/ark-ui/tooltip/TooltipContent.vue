@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Tooltip, type TooltipContentProps } from "@ark-ui/vue/tooltip";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes, Teleport } from "vue";
 
 const props = defineProps<TooltipContentProps & { class?: HTMLAttributes["class"] }>();

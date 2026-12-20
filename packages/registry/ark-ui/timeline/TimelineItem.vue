@@ -14,7 +14,7 @@ export const [provideTimelineItemContext, injectTimelineItemContext] = createCon
 
 <script setup lang="ts">
 import { ark, type PolymorphicProps } from "@ark-ui/vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { computed, type HTMLAttributes } from "vue";
 import { injectTimelineContext } from "./TimelineRoot.vue";
 

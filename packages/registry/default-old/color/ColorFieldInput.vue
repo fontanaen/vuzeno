@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { ColorFieldInput, type ColorFieldInputProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 

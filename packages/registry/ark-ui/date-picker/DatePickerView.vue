@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { DatePicker, type DatePickerViewProps } from "@ark-ui/vue/date-picker";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<DatePickerViewProps & { class?: HTMLAttributes["class"] }>();

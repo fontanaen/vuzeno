@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Splitter, type SplitterPanelProps } from "@ark-ui/vue/splitter";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<SplitterPanelProps & { class?: HTMLAttributes["class"] }>();

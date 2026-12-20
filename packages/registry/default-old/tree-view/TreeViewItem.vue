@@ -1,6 +1,6 @@
 <script setup lang="ts" generic="T extends Record<string, unknown>">
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { injectTreeRootContext, TreeItem, type TreeItemEmits, type TreeItemProps, useForwardPropsEmits } from "reka-ui";
 import { computed, type HTMLAttributes } from "vue";
 import { injectTreeViewContext } from "./TreeView.vue";

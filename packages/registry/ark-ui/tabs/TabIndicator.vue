@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { type TabIndicatorProps, Tabs } from "@ark-ui/vue/tabs";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<TabIndicatorProps & { class?: HTMLAttributes["class"] }>();

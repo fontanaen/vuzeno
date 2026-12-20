@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { HoverCard, type HoverCardRootEmits, type HoverCardRootProps } from "@ark-ui/vue/hover-card";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<HoverCardRootProps & { class?: HTMLAttributes["class"] }>();

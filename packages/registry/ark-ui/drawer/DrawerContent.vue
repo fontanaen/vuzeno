@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Drawer, type DrawerContentProps } from "@ark-ui/vue/drawer";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<DrawerContentProps & { class?: HTMLAttributes["class"] }>();

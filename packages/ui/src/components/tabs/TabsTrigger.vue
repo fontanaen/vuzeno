@@ -3,7 +3,7 @@ import { reactiveOmit } from "@vueuse/core";
 import type { TabsTriggerProps } from "reka-ui";
 import { TabsTrigger, useForwardProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<TabsTriggerProps & { class?: HTMLAttributes["class"] }>();
 

@@ -4,7 +4,7 @@ import { useClipboard } from "@vueuse/core";
 import type { ButtonVariants } from "@vuzeno/registry/ui/button";
 import { Button } from "@vuzeno/registry/ui/button";
 import { Tooltip } from "@vuzeno/registry/ui/tooltip";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { toRefs } from "vue";
 

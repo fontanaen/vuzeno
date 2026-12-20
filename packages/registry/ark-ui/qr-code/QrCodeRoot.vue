@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { QrCode, type QrCodeRootEmits, type QrCodeRootProps } from "@ark-ui/vue/qr-code";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<QrCodeRootProps & { class?: HTMLAttributes["class"] }>();

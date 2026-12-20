@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { NumberInput, type NumberInputRootProviderProps } from "@ark-ui/vue/number-input";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<NumberInputRootProviderProps & { class?: HTMLAttributes["class"] }>();

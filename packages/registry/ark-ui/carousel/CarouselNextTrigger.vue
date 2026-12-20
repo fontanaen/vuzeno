@@ -2,7 +2,7 @@
 import { Carousel, type CarouselNextTriggerProps } from "@ark-ui/vue/carousel";
 import { ArrowRightIcon } from "@lucide/vue";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<CarouselNextTriggerProps & { class?: HTMLAttributes["class"] }>();

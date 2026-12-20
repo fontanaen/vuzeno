@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { reactiveOmit } from "@vueuse/core";
 import { ComboboxList } from "@vuzeno/ui/components/combobox";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { ComboboxContentEmits, ComboboxContentProps } from "reka-ui";
 import { useForwardPropsEmits } from "reka-ui";
 import type { HTMLAttributes } from "vue";

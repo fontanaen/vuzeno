@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { Tour, type TourRootEmits, type TourRootProps } from "@ark-ui/vue/tour";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<TourRootProps & { class?: HTMLAttributes["class"] }>();

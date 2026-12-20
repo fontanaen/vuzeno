@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { Collapsible, type CollapsibleRootEmits, type CollapsibleRootProps } from "@ark-ui/vue/collapsible";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<CollapsibleRootProps & { class?: HTMLAttributes["class"] }>();

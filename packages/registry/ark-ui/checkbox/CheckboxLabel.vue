@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Checkbox, type CheckboxLabelProps } from "@ark-ui/vue/checkbox";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<CheckboxLabelProps & { class?: HTMLAttributes["class"] }>();

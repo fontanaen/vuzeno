@@ -19,7 +19,7 @@ export const [injectTreeViewContext, provideTreeViewContext] = createContext<Tre
 
 <script setup lang="ts" generic="T extends Record<string, unknown>">
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { TreeRoot, useForwardPropsEmits } from "reka-ui";
 import { toRefs } from "vue";
 

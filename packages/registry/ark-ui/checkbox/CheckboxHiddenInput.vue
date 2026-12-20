@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Checkbox, type CheckboxHiddenInputProps } from "@ark-ui/vue/checkbox";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<CheckboxHiddenInputProps & { class?: HTMLAttributes["class"] }>();

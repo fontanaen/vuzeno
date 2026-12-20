@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { Primitive } from "reka-ui";
 import { type HTMLAttributes, toRefs } from "vue";
 import { type FiltersSize, type FiltersVariant, provideFiltersContext } from "./context";

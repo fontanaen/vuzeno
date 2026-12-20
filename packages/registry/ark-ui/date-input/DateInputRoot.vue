@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { DateInput, type DateInputRootEmits, type DateInputRootProps } from "@ark-ui/vue/date-input";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<DateInputRootProps & { class?: HTMLAttributes["class"] }>();

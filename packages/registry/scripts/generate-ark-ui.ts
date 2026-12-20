@@ -254,7 +254,7 @@ function generateWrapperSfc(exportName: string, namespace: string, kebab: string
 
   return `<script setup lang="ts">
 import { ${namespace} } from "${importPath}";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 defineOptions({ inheritAttrs: false });
@@ -280,7 +280,7 @@ function generateDirectWrapperSfc(exportName: string, kebab: string, namespace: 
 
   return `<script setup lang="ts">
 import { ${exportName} as Ark${exportName} } from "${importPath}";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 defineOptions({ inheritAttrs: false });

@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { TagsInput, type TagsInputRootEmits, type TagsInputRootProps } from "@ark-ui/vue/tags-input";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<TagsInputRootProps & { class?: HTMLAttributes["class"] }>();

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { CarouselItem } from "@vuzeno/ui/components/carousel";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { computed } from "vue";
 import { ImageViewerProvider } from "../image-viewer";

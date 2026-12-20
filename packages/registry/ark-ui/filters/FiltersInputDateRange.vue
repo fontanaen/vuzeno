@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { CalendarDate, type DateValue, getLocalTimeZone } from "@internationalized/date";
 import { CalendarIcon } from "@lucide/vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { Button } from "../button";
 import { DatePicker } from "../date-picker";
 import { Popover } from "../popover";

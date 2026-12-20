@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Tooltip } from "@vuzeno/registry/ui/tooltip";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { type HTMLAttributes, reactive } from "vue";
 import { provideSidebarProviderContext, type SidebarInstanceContext } from "./context";
 

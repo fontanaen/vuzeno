@@ -66,7 +66,7 @@ export const [providePhoneFieldContext, injectPhoneFieldContext] = createContext
 
 <script setup lang="ts">
 import { ButtonGroup } from "@vuzeno/registry/ui/button-group";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = withDefaults(defineProps<PhoneFieldProps & {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Fieldset, type FieldsetRootProps } from "@ark-ui/vue/fieldset";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<FieldsetRootProps & { class?: HTMLAttributes["class"] }>();

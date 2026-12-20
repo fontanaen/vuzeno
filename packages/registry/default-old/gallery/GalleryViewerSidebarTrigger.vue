@@ -2,7 +2,7 @@
 import { PanelRightCloseIcon, PanelRightOpenIcon } from "@lucide/vue";
 import { Button } from "@vuzeno/ui/components/button";
 import { useSidebar } from "@vuzeno/ui/components/sidebar";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { injectGalleryViewerContext } from "./GalleryViewer.vue";
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useEventListener, useMediaQuery } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { computed, type HTMLAttributes, onBeforeMount, onBeforeUnmount, ref } from "vue";
 import {
   injectSidebarProviderContext,

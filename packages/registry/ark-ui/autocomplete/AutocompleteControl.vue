@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Combobox } from "@ark-ui/vue/combobox";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { InputGroup } from "../input-group";
 

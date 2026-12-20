@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { PasswordInput, type PasswordInputRootProviderProps } from "@ark-ui/vue/password-input";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<PasswordInputRootProviderProps & { class?: HTMLAttributes["class"] }>();

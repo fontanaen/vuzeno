@@ -5,7 +5,7 @@ import type { RangeCalendarPrevProps } from "reka-ui";
 import { RangeCalendarPrev, useForwardProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 import { buttonVariants } from "#/components/button";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<RangeCalendarPrevProps & { class?: HTMLAttributes["class"] }>();
 

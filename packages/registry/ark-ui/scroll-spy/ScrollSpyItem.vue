@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ark, type PolymorphicProps } from "@ark-ui/vue";
 import { mergeProps } from "@zag-js/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { type ComponentPublicInstance, computed, type HTMLAttributes, onBeforeUnmount, onMounted, useTemplateRef } from "vue";
 import { injectScrollSpyContext } from "./context";
 

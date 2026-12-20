@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { TreeView, type TreeViewTreeProps } from "@ark-ui/vue/tree-view";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<TreeViewTreeProps & { class?: HTMLAttributes["class"] }>();

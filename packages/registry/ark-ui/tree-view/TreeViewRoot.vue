@@ -14,7 +14,7 @@ import {
   type TreeViewSelectionChangeDetails,
 } from "@ark-ui/vue/tree-view";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<TreeViewRootProps<T> & { class?: HTMLAttributes["class"] }>();

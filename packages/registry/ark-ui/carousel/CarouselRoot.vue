@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { Carousel, type CarouselRootEmits, type CarouselRootProps } from "@ark-ui/vue/carousel";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<CarouselRootProps & { class?: HTMLAttributes["class"] }>();

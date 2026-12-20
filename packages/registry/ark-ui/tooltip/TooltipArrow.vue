@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Tooltip, type TooltipArrowProps } from "@ark-ui/vue/tooltip";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<TooltipArrowProps & { class?: HTMLAttributes["class"] }>();

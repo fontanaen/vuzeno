@@ -4,7 +4,7 @@ import { ChevronRight } from "@lucide/vue";
 import type { ContextMenuSubTriggerProps } from "reka-ui";
 import { ContextMenuSubTrigger, useForwardProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<ContextMenuSubTriggerProps & { class?: HTMLAttributes["class"]; inset?: boolean }>();
 

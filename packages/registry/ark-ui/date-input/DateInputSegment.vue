@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { DateInput, type DateInputSegmentProps } from "@ark-ui/vue/date-input";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<DateInputSegmentProps & { class?: HTMLAttributes["class"] }>();

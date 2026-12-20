@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { FolderIcon, FolderOpenIcon } from "@lucide/vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { Primitive, type PrimitiveProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 

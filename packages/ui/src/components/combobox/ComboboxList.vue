@@ -3,7 +3,7 @@ import { reactiveOmit } from "@vueuse/core";
 import type { ComboboxContentEmits, ComboboxContentProps } from "reka-ui";
 import { ComboboxContent, ComboboxPortal, ComboboxViewport, useForwardPropsEmits } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = withDefaults(defineProps<ComboboxContentProps & { class?: HTMLAttributes["class"] }>(), {
   position: "popper",

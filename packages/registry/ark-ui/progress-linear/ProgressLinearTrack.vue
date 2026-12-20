@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Progress } from "@ark-ui/vue/progress";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import ProgressLinearRange from "./ProgressLinearRange.vue";
 

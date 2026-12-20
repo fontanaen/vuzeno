@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Loader2Icon } from "@lucide/vue";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<{
   class?: HTMLAttributes["class"];

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Avatar } from "@ark-ui/vue/avatar";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<{ class?: HTMLAttributes["class"] }>();

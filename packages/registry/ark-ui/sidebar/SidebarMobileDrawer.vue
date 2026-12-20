@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Drawer } from "@ark-ui/vue/drawer";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { SIDEBAR_WIDTH_MOBILE, type SidebarSide } from "./context";
 

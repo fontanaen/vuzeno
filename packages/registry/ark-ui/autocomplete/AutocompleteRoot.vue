@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { Combobox, type ComboboxRootEmits, type ComboboxRootProps } from "@ark-ui/vue/combobox";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<ComboboxRootProps<T> & { class?: HTMLAttributes["class"] }>();

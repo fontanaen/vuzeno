@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ark, type PolymorphicProps } from "@ark-ui/vue";
 import { mergeProps } from "@zag-js/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { computed, type HTMLAttributes } from "vue";
 import { injectImageContext } from "./context";
 

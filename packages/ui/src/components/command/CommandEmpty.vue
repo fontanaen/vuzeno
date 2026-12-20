@@ -4,7 +4,7 @@ import type { PrimitiveProps } from "reka-ui";
 import { Primitive } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 import { computed } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { useCommand } from ".";
 
 const props = defineProps<PrimitiveProps & { class?: HTMLAttributes["class"] }>();

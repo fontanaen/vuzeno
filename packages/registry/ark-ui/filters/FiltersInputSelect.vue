@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { CheckIcon } from "@lucide/vue";
 import { Menu, useMenuFilterCollection } from "@vuzeno/registry/ui/menu";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { computed, type HTMLAttributes, watch } from "vue";
 import { Button } from "../button";
 import { injectFiltersContext } from "./context";

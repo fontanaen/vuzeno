@@ -2,7 +2,7 @@
 import { ark, type PolymorphicProps } from "@ark-ui/vue";
 import { useResizeObserver } from "@vueuse/core";
 import { mergeProps } from "@zag-js/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { computed, type HTMLAttributes, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from "vue";
 import { injectTocContext } from "./context";
 

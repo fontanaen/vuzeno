@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ButtonGroupText } from "@vuzeno/registry/ui/button-group";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { injectFiltersContext } from "./context";
 import type { BaseField } from "./field";
 import type { FiltersSize, FiltersVariant } from "./variants";

@@ -2,7 +2,7 @@
 import { ListFilterPlusIcon } from "@lucide/vue";
 import { Button } from "@vuzeno/ui/components/button";
 import { DropdownMenuTrigger } from "@vuzeno/ui/components/dropdown-menu";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { type FiltersSize, injectFiltersContext } from "./context";
 

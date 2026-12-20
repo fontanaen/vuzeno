@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useCarousel } from "@vuzeno/ui/components/carousel";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<{

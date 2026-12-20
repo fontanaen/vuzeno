@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { NumberField, NumberFieldContent, NumberFieldDecrement, NumberFieldIncrement, NumberFieldInput } from "@vuzeno/ui/components/number-field";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { injectFiltersContext } from "./context";
 import type { NumberField as NumberFieldDef } from "./field";

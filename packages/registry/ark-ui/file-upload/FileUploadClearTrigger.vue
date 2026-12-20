@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { FileUpload } from "@ark-ui/vue/file-upload";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 interface Props {

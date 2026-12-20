@@ -2,7 +2,7 @@
 import { ark } from "@ark-ui/vue/factory";
 import { type SelectValueTextProps, useSelectContext } from "@ark-ui/vue/select";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<SelectValueTextProps & { class?: HTMLAttributes["class"] }>();

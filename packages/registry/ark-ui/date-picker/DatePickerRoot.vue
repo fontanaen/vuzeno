@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { DatePicker, type DatePickerRootEmits, type DatePickerRootProps } from "@ark-ui/vue/date-picker";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 interface Props extends DatePickerRootProps {

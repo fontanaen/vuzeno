@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Menu, type MenuItemProps } from "@ark-ui/vue/menu";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { type MenuItemVariantsProps, menuItemVariants } from "./variants";
 

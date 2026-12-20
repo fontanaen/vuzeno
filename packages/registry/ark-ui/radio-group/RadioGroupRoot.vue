@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { RadioGroup, type RadioGroupRootEmits, type RadioGroupRootProps } from "@ark-ui/vue/radio-group";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<RadioGroupRootProps & { class?: HTMLAttributes["class"] }>();

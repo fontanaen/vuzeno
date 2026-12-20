@@ -3,7 +3,7 @@ import { reactiveOmit } from "@vueuse/core";
 import type { ComboboxEmptyProps } from "reka-ui";
 import { ComboboxEmpty } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<ComboboxEmptyProps & { class?: HTMLAttributes["class"] }>();
 

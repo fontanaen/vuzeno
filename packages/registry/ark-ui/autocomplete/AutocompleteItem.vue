@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Combobox, type ComboboxItemProps } from "@ark-ui/vue/combobox";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<ComboboxItemProps & { class?: HTMLAttributes["class"] }>();

@@ -2,7 +2,7 @@
 import { PipetteIcon } from "@lucide/vue";
 import { useEyeDropper } from "@vueuse/core";
 import { Button, type ButtonVariants } from "@vuzeno/ui/components/button";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { type Color, normalizeColor } from "reka-ui";
 import { type HTMLAttributes, watch } from "vue";
 

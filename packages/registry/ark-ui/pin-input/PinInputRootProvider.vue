@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { PinInput, type PinInputRootProviderProps } from "@ark-ui/vue/pin-input";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<PinInputRootProviderProps & { class?: HTMLAttributes["class"] }>();

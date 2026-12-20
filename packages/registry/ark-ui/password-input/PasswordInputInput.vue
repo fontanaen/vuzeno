@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PasswordInput } from "@ark-ui/vue/password-input";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { InputGroup } from "../input-group";
 

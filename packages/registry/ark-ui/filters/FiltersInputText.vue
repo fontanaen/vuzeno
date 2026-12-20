@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { computed, type HTMLAttributes } from "vue";
 import { Input, inputVariants } from "../input";
 import { injectFiltersContext } from "./context";

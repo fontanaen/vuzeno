@@ -3,7 +3,7 @@ import { reactiveOmit } from "@vueuse/core";
 import type { TooltipContentEmits, TooltipContentProps } from "reka-ui";
 import { TooltipContent, TooltipPortal, useForwardPropsEmits } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 defineOptions({
   inheritAttrs: false,

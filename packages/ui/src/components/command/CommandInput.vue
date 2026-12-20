@@ -4,7 +4,7 @@ import { Search } from "@lucide/vue";
 import type { ListboxFilterProps } from "reka-ui";
 import { ListboxFilter, useForwardProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { useCommand } from ".";
 
 defineOptions({

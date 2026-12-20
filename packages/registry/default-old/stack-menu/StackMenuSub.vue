@@ -8,7 +8,7 @@ export const [injectMenuSubStackContext, provideMenuSubStackContext] = createCon
 </script>
 
 <script setup lang="ts">
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { type HTMLAttributes, nextTick, type Ref, watch } from "vue";
 import { useStackMenuContext } from "./StackMenu.vue";
 import { createContext } from "reka-ui";

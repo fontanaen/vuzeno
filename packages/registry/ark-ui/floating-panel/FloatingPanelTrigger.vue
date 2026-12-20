@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { FloatingPanel, type FloatingPanelTriggerProps } from "@ark-ui/vue/floating-panel";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { type ButtonVariantsProps, buttonVariants } from "../button";
 

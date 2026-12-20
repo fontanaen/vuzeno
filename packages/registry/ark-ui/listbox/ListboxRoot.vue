@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { Listbox, type ListboxRootEmits, type ListboxRootProps } from "@ark-ui/vue/listbox";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<ListboxRootProps & { class?: HTMLAttributes["class"] }>();

@@ -8,7 +8,7 @@
       "type": "registry:component",
       "title": "Accordion",
       "description": "Vue accordion for expandable FAQ and content sections, with single or multiple open panels and keyboard support.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -58,7 +58,7 @@
       "type": "registry:component",
       "title": "ActionSheet",
       "description": "Vue bottom sheet action dialog with a promise-based API for picking an option on mobile and desktop.",
-      "dependencies": ["@ark-ui/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "cn"],
       "registryDependencies": ["@vuzeno/button"],
       "files": [
         {
@@ -136,7 +136,7 @@
       "type": "registry:component",
       "title": "Alert",
       "description": "Vue alert callout to highlight important status, warnings, errors, or success messages in your UI.",
-      "dependencies": ["@ark-ui/vue", "class-variance-authority", "@lucide/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "class-variance-authority", "@lucide/vue", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -174,7 +174,7 @@
       "type": "registry:component",
       "title": "Alert Dialog",
       "description": "Vue alert dialog for critical confirmations and destructive actions that require an explicit user decision.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": ["@vuzeno/button", "@vuzeno/dialog"],
       "files": [
         {
@@ -208,7 +208,7 @@
       "type": "registry:component",
       "title": "Angle Slider",
       "description": "Vue angle slider to pick a rotation or direction value on a circular control with keyboard support.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -266,7 +266,7 @@
       "type": "registry:component",
       "title": "Autocomplete",
       "description": "Vue autocomplete combobox to search and select from a filtered list of suggestions as you type.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cn"],
       "registryDependencies": ["@vuzeno/input-group"],
       "files": [
         {
@@ -380,7 +380,7 @@
       "type": "registry:component",
       "title": "Avatar",
       "description": "Vue avatar component for user profile images with fallback initials or placeholders when media fails.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "class-variance-authority", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "class-variance-authority", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -422,7 +422,7 @@
       "type": "registry:component",
       "title": "Badge",
       "description": "Vue badge for compact status labels, counts, and categorical tags next to text or controls.",
-      "dependencies": ["@ark-ui/vue", "class-variance-authority", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "class-variance-authority", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -440,7 +440,7 @@
       "type": "registry:component",
       "title": "Breadcrumb",
       "description": "Vue breadcrumb navigation that shows the path to the current page with hierarchical links.",
-      "dependencies": ["@ark-ui/vue", "@lucide/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@lucide/vue", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -486,7 +486,7 @@
       "type": "registry:component",
       "title": "Button",
       "description": "Vue button with variants and sizes for primary actions, secondary controls, and icon buttons.",
-      "dependencies": ["@ark-ui/vue", "class-variance-authority", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "class-variance-authority", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -504,7 +504,7 @@
       "type": "registry:component",
       "title": "Button Group",
       "description": "Vue button group that joins related actions with shared borders, spacing, and consistent sizing.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "class-variance-authority", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "class-variance-authority", "cn"],
       "registryDependencies": ["@vuzeno/separator"],
       "files": [
         {
@@ -530,7 +530,7 @@
       "type": "registry:component",
       "title": "Card",
       "description": "Vue card layout with composable header, content, and footer sections for grouping related UI.",
-      "dependencies": ["@ark-ui/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -572,7 +572,7 @@
       "type": "registry:component",
       "title": "Carousel",
       "description": "Vue carousel for sliding through images or content panels with previous, next, and indicator controls.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -646,7 +646,7 @@
       "type": "registry:component",
       "title": "Checkbox",
       "description": "Vue checkbox for boolean and indeterminate selections in forms, filters, and multi-select lists.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -700,7 +700,7 @@
       "type": "registry:component",
       "title": "Clipboard",
       "description": "Vue clipboard component to copy text to the clipboard with a trigger and copied-state feedback.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cn"],
       "registryDependencies": ["@vuzeno/input"],
       "files": [
         {
@@ -746,7 +746,7 @@
       "type": "registry:component",
       "title": "Collapsible",
       "description": "Vue collapsible panel to show or hide content behind a trigger, ideal for progressive disclosure.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -792,7 +792,7 @@
       "type": "registry:component",
       "title": "Color Picker",
       "description": "Vue color picker to choose colors with swatches, channels, and hex or RGB values in forms and editors.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -926,7 +926,7 @@
       "type": "registry:component",
       "title": "Date Input",
       "description": "Vue date input for typing and parsing calendar dates with accessible, localized field behavior.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": ["@vuzeno/input"],
       "files": [
         {
@@ -980,7 +980,7 @@
       "type": "registry:component",
       "title": "Date Picker",
       "description": "Vue date picker calendar to select a single date or range with keyboard and localization support.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cn"],
       "registryDependencies": ["@vuzeno/button", "@vuzeno/input"],
       "files": [
         {
@@ -1130,7 +1130,7 @@
       "type": "registry:component",
       "title": "Dialog",
       "description": "Vue dialog modal overlay for focused tasks, forms, and confirmations above the main page content.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cn"],
       "registryDependencies": ["@vuzeno/button"],
       "files": [
         {
@@ -1204,7 +1204,7 @@
       "type": "registry:component",
       "title": "DialogCaller",
       "description": "Vue dialog caller to open components programmatically with a promise-based stack API.",
-      "dependencies": ["@ark-ui/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "cn"],
       "registryDependencies": ["@vuzeno/dialog"],
       "files": [
         {
@@ -1278,7 +1278,7 @@
       "type": "registry:component",
       "title": "Drawer",
       "description": "Vue drawer panel that slides in from the edge for navigation, filters, or secondary content.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -1352,7 +1352,7 @@
       "type": "registry:component",
       "title": "Editable",
       "description": "Vue editable text field that switches between read and edit modes for inline content updates.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": ["@vuzeno/input"],
       "files": [
         {
@@ -1406,7 +1406,7 @@
       "type": "registry:component",
       "title": "Empty",
       "description": "Vue empty state with header, media, and actions for zero-data, error, or onboarding screens.",
-      "dependencies": ["@ark-ui/vue", "class-variance-authority", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "class-variance-authority", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -1448,7 +1448,7 @@
       "type": "registry:component",
       "title": "Field",
       "description": "Vue form field wrapper that shares label, helper, and error context with inputs and controls.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cn"],
       "registryDependencies": ["@vuzeno/input"],
       "files": [
         {
@@ -1510,7 +1510,7 @@
       "type": "registry:component",
       "title": "Fieldset",
       "description": "Vue fieldset to group related form controls under a shared legend with consistent spacing.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -1552,7 +1552,7 @@
       "type": "registry:component",
       "title": "File Upload",
       "description": "Vue file upload for drag-and-drop or browse selection of single or multiple files with item previews.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": ["@vuzeno/button"],
       "files": [
         {
@@ -1630,7 +1630,7 @@
       "type": "registry:component",
       "title": "Filters",
       "description": "Vue filter builder with typed fields, operators, and chips to narrow lists and data tables.",
-      "dependencies": ["@ark-ui/vue", "@internationalized/date", "class-variance-authority", "@lucide/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@internationalized/date", "class-variance-authority", "@lucide/vue", "cn"],
       "registryDependencies": [
         "@vuzeno/button",
         "@vuzeno/button-group",
@@ -1767,7 +1767,7 @@
       "type": "registry:component",
       "title": "Floating Panel",
       "description": "Vue floating panel window that can be dragged, resized, and positioned over the main interface.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": ["@vuzeno/button"],
       "files": [
         {
@@ -1841,7 +1841,7 @@
       "type": "registry:component",
       "title": "Hover Card",
       "description": "Vue hover card that previews rich content on hover or focus without leaving the current page.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -1891,7 +1891,7 @@
       "type": "registry:component",
       "title": "Image",
       "description": "Vue image component with loading states and fallback support for reliable media rendering.",
-      "dependencies": ["@ark-ui/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -1961,7 +1961,7 @@
       "type": "registry:component",
       "title": "Image Cropper",
       "description": "Vue image cropper to pan, zoom, and crop photos before upload or avatar updates.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -2011,7 +2011,7 @@
       "type": "registry:component",
       "title": "Input",
       "description": "Vue text input with size variants for forms, search fields, and general single-line entry.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "class-variance-authority", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "class-variance-authority", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -2029,7 +2029,7 @@
       "type": "registry:component",
       "title": "Input Group",
       "description": "Vue input group to compose inputs with addons, prefix or suffix text, and inline action buttons.",
-      "dependencies": ["@ark-ui/vue", "class-variance-authority", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "class-variance-authority", "cn"],
       "registryDependencies": ["@vuzeno/button", "@vuzeno/input", "@vuzeno/textarea"],
       "files": [
         {
@@ -2071,7 +2071,7 @@
       "type": "registry:component",
       "title": "Json Tree View",
       "description": "Vue JSON tree view to explore nested objects and arrays in a collapsible, readable hierarchy.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -2101,7 +2101,7 @@
       "type": "registry:component",
       "title": "Kbd",
       "description": "Vue kbd element to display keyboard shortcuts and key combinations in docs and command UIs.",
-      "dependencies": ["@ark-ui/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -2127,7 +2127,7 @@
       "type": "registry:component",
       "title": "Listbox",
       "description": "Vue listbox for selecting one or more options from a keyboard-navigable list.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -2201,7 +2201,7 @@
       "type": "registry:component",
       "title": "Marquee",
       "description": "Vue marquee for continuously scrolling text or content, useful for tickers and highlight strips.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -2247,7 +2247,7 @@
       "type": "registry:component",
       "title": "Menu",
       "description": "Vue menu dropdown for actions and navigation with nested submenus and keyboard shortcuts.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "class-variance-authority", "@lucide/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "class-variance-authority", "@lucide/vue", "cn"],
       "registryDependencies": ["@vuzeno/checkbox", "@vuzeno/radio-group"],
       "files": [
         {
@@ -2373,7 +2373,7 @@
       "type": "registry:component",
       "title": "Number Input",
       "description": "Vue number input with steppers, min and max bounds, and precise numeric entry for forms.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": ["@vuzeno/input"],
       "files": [
         {
@@ -2435,7 +2435,7 @@
       "type": "registry:component",
       "title": "Pagination",
       "description": "Vue pagination controls to navigate multi-page lists and tables with page size and ranges.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": ["@vuzeno/button"],
       "files": [
         {
@@ -2489,7 +2489,7 @@
       "type": "registry:component",
       "title": "Password Input",
       "description": "Vue password input with show and hide toggle for secure credential entry in login forms.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cn"],
       "registryDependencies": ["@vuzeno/input", "@vuzeno/input-group"],
       "files": [
         {
@@ -2531,7 +2531,7 @@
       "type": "registry:component",
       "title": "Phone Field",
       "description": "Vue phone number input with country selector, libphonenumber validation, and E.164 output.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "libphonenumber-js", "class-variance-authority", "@lucide/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "libphonenumber-js", "class-variance-authority", "@lucide/vue", "cn"],
       "registryDependencies": ["@vuzeno/button", "@vuzeno/button-group", "@vuzeno/input-group", "@vuzeno/menu"],
       "files": [
         {
@@ -2581,7 +2581,7 @@
       "type": "registry:component",
       "title": "Pin Input",
       "description": "Vue PIN and OTP input for one-time codes and verification flows with per-digit fields.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -2627,7 +2627,7 @@
       "type": "registry:component",
       "title": "Popover",
       "description": "Vue popover to show contextual content anchored to a trigger without blocking the page.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -2693,7 +2693,7 @@
       "type": "registry:component",
       "title": "Progress Circular",
       "description": "Vue circular progress indicator for loading states and determinate completion percentages.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -2759,7 +2759,7 @@
       "type": "registry:component",
       "title": "Progress Linear",
       "description": "Vue linear progress bar for uploads, multi-step flows, and determinate task completion.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -2797,7 +2797,7 @@
       "type": "registry:component",
       "title": "Qr Code",
       "description": "Vue QR code generator to encode URLs and text as scannable codes for sharing and auth flows.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -2843,7 +2843,7 @@
       "type": "registry:component",
       "title": "Radio Group",
       "description": "Vue radio group for choosing a single option from a mutually exclusive set of choices.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -2897,7 +2897,7 @@
       "type": "registry:component",
       "title": "Rating Group",
       "description": "Vue rating group for star or score selection in reviews, feedback, and preference forms.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -2947,7 +2947,7 @@
       "type": "registry:component",
       "title": "Scroll Area",
       "description": "Vue scroll area with custom scrollbars for overflowing content in panels and sidebars.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -3001,7 +3001,7 @@
       "type": "registry:component",
       "title": "Scroll Spy",
       "description": "Track which section is in view and share the active value with navigation like Toc.",
-      "dependencies": ["@ark-ui/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -3067,7 +3067,7 @@
       "type": "registry:component",
       "title": "Segment Group",
       "description": "Vue segment group (segmented control) to switch between exclusive view or filter options.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -3125,7 +3125,7 @@
       "type": "registry:component",
       "title": "Select",
       "description": "Vue select dropdown to pick a value from a searchable, keyboard-accessible list of options.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cn"],
       "registryDependencies": ["@vuzeno/input"],
       "files": [
         {
@@ -3211,7 +3211,7 @@
       "type": "registry:component",
       "title": "Separator",
       "description": "Vue separator to visually or semantically divide sections of content and menus.",
-      "dependencies": ["@ark-ui/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -3229,7 +3229,7 @@
       "type": "registry:component",
       "title": "Sidebar",
       "description": "Vue sidebar layout with responsive drawer, icon collapse, and hover flyout submenus for app navigation.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "class-variance-authority", "@lucide/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "class-variance-authority", "@lucide/vue", "cn"],
       "registryDependencies": ["@vuzeno/button", "@vuzeno/collapsible", "@vuzeno/drawer", "@vuzeno/menu", "@vuzeno/tooltip"],
       "files": [
         {
@@ -3363,7 +3363,7 @@
       "type": "registry:component",
       "title": "Signature Pad",
       "description": "Vue signature pad to capture handwritten signatures with draw, clear, and export support.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -3417,7 +3417,7 @@
       "type": "registry:component",
       "title": "Skeleton",
       "description": "Vue skeleton placeholder that reserves layout space while content or data is loading.",
-      "dependencies": ["@ark-ui/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -3435,7 +3435,7 @@
       "type": "registry:component",
       "title": "Slider",
       "description": "Vue slider to select a numeric value or range along a track with keyboard and pointer input.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -3505,7 +3505,7 @@
       "type": "registry:component",
       "title": "Splitter",
       "description": "Vue splitter for resizable panes that let users adjust layout width or height interactively.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -3547,7 +3547,7 @@
       "type": "registry:component",
       "title": "Steps",
       "description": "Vue steps (stepper) to guide users through multi-step wizards and onboarding flows.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -3621,7 +3621,7 @@
       "type": "registry:component",
       "title": "Switch",
       "description": "Vue switch toggle for binary on and off settings with an accessible, thumb-style control.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "class-variance-authority", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "class-variance-authority", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -3675,7 +3675,7 @@
       "type": "registry:component",
       "title": "Table",
       "description": "Vue table layout with header, body, footer, and empty states for structured data display.",
-      "dependencies": ["@ark-ui/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -3729,7 +3729,7 @@
       "type": "registry:component",
       "title": "Tabs",
       "description": "Vue tabs to switch between related views or panels in a compact, keyboard-accessible layout.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -3779,7 +3779,7 @@
       "type": "registry:component",
       "title": "Tags Input",
       "description": "Vue tags input to enter, edit, and remove multiple tags or tokens in a single field.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -3845,7 +3845,7 @@
       "type": "registry:component",
       "title": "Textarea",
       "description": "Vue textarea for multi-line text entry with size variants for comments, notes, and forms.",
-      "dependencies": ["@ark-ui/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -3863,7 +3863,7 @@
       "type": "registry:component",
       "title": "Timeline",
       "description": "Vue timeline for sequential events with items, markers, and content in vertical or horizontal layouts.",
-      "dependencies": ["@ark-ui/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -3909,7 +3909,7 @@
       "type": "registry:component",
       "title": "Timer",
       "description": "Vue timer for countdowns and elapsed time displays in workflows, quizzes, and live sessions.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": ["@vuzeno/button"],
       "files": [
         {
@@ -3967,7 +3967,7 @@
       "type": "registry:component",
       "title": "Toast",
       "description": "Vue toast notifications for brief success, error, and info feedback without blocking the UI.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "class-variance-authority", "@lucide/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "class-variance-authority", "@lucide/vue", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -4021,7 +4021,7 @@
       "type": "registry:component",
       "title": "Toc",
       "description": "Table of contents with a rail indicator — continuous, sharp diagonals, or rounded S-curves that follow nested items.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": ["@vuzeno/scroll-spy"],
       "files": [
         {
@@ -4099,7 +4099,7 @@
       "type": "registry:component",
       "title": "Toggle",
       "description": "Vue toggle button for pressed and unpressed states, useful for formatting and view options.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "class-variance-authority", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "class-variance-authority", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -4133,7 +4133,7 @@
       "type": "registry:component",
       "title": "Toggle Group",
       "description": "Vue toggle group for single or multi-select toolbars of related toggle buttons.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "class-variance-authority", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "class-variance-authority", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -4175,7 +4175,7 @@
       "type": "registry:component",
       "title": "Tooltip",
       "description": "Vue tooltip that shows a short hint on hover or focus for icons, truncated labels, and controls.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -4217,7 +4217,7 @@
       "type": "registry:component",
       "title": "Tour",
       "description": "Vue product tour to highlight UI steps with guided tooltips for onboarding and feature discovery.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": ["@vuzeno/button"],
       "files": [
         {
@@ -4295,7 +4295,7 @@
       "type": "registry:component",
       "title": "Tree View",
       "description": "Vue tree view for nested folders and hierarchical data with expand, collapse, and selection.",
-      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "cn"],
       "registryDependencies": [],
       "files": [
         {
@@ -4393,7 +4393,7 @@
       "type": "registry:component",
       "title": "Typography",
       "description": "Vue typography styles for headings, paragraphs, lists, and prose with responsive defaults.",
-      "dependencies": ["@ark-ui/vue", "cnfast"],
+      "dependencies": ["@ark-ui/vue", "cn"],
       "registryDependencies": [],
       "files": [
         {

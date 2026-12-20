@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Listbox, type ListboxLabelProps } from "@ark-ui/vue/listbox";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<ListboxLabelProps & { class?: HTMLAttributes["class"] }>();

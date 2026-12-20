@@ -3,7 +3,7 @@ import { CheckIcon } from "@lucide/vue";
 import { Button } from "@vuzeno/ui/components/button";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@vuzeno/ui/components/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@vuzeno/ui/components/popover";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { AcceptableValue } from "reka-ui";
 import { computed, type HTMLAttributes, isVNode, ref } from "vue";
 import { injectFiltersContext } from "./context";

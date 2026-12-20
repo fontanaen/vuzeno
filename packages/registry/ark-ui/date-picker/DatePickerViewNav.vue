@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ChevronLeftIcon, ChevronRightIcon } from "@lucide/vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import DatePickerNextTrigger from "./DatePickerNextTrigger.vue";
 import DatePickerPrevTrigger from "./DatePickerPrevTrigger.vue";

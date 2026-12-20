@@ -2,7 +2,7 @@
 import { useId } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 import { provide } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { FORM_ITEM_INJECTION_KEY } from "./injectionKeys";
 
 const props = defineProps<{

@@ -2,7 +2,7 @@
 import { Carousel, type CarouselAutoplayIndicatorProps } from "@ark-ui/vue/carousel";
 import { PauseIcon, PlayIcon } from "@lucide/vue";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<CarouselAutoplayIndicatorProps & { class?: HTMLAttributes["class"] }>();

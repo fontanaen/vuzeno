@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { Timer, type TimerRootEmits, type TimerRootProps } from "@ark-ui/vue/timer";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<TimerRootProps & { class?: HTMLAttributes["class"] }>();

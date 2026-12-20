@@ -2,7 +2,7 @@
 import type { MenubarLabelProps } from "reka-ui";
 import { MenubarLabel } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<MenubarLabelProps & { class?: HTMLAttributes["class"]; inset?: boolean }>();
 </script>

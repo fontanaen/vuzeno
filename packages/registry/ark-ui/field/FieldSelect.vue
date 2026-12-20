@@ -2,7 +2,7 @@
 import { Field, type FieldSelectProps } from "@ark-ui/vue/field";
 import { ChevronsUpDownIcon } from "@lucide/vue";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<FieldSelectProps & { class?: HTMLAttributes["class"] }>();

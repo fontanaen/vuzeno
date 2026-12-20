@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Editable, type EditableControlProps } from "@ark-ui/vue/editable";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<EditableControlProps & { class?: HTMLAttributes["class"] }>();

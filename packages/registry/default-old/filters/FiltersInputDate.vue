@@ -4,7 +4,7 @@ import { CalendarIcon } from "@lucide/vue";
 import { Button } from "@vuzeno/ui/components/button";
 import { Calendar } from "@vuzeno/ui/components/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@vuzeno/ui/components/popover";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { injectFiltersContext } from "./context";
 import type { DateField } from "./field";
 import { PopoverTriggerSizeVariant } from "./sizes";

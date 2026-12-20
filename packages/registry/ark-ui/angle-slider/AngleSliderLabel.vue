@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { AngleSlider, type AngleSliderLabelProps } from "@ark-ui/vue/angle-slider";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<AngleSliderLabelProps & { class?: HTMLAttributes["class"] }>();

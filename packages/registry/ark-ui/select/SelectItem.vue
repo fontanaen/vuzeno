@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Select, type SelectItemProps } from "@ark-ui/vue/select";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<SelectItemProps & { class?: HTMLAttributes["class"] }>();

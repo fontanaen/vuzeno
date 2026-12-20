@@ -3,7 +3,7 @@ import { reactiveOmit } from "@vueuse/core";
 import type { MenubarSubContentEmits, MenubarSubContentProps } from "reka-ui";
 import { MenubarPortal, MenubarSubContent, useForwardPropsEmits } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<MenubarSubContentProps & { class?: HTMLAttributes["class"] }>();
 

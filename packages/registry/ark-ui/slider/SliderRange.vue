@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Slider } from "@ark-ui/vue/slider";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<{ class?: HTMLAttributes["class"] }>();

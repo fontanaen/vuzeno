@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Tour, type TourActionTriggerProps } from "@ark-ui/vue/tour";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 import { type ButtonVariantsProps, buttonVariants } from "../button";
 

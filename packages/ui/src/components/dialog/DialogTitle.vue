@@ -3,7 +3,7 @@ import { reactiveOmit } from "@vueuse/core";
 import type { DialogTitleProps } from "reka-ui";
 import { DialogTitle, useForwardProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<DialogTitleProps & { class?: HTMLAttributes["class"] }>();
 

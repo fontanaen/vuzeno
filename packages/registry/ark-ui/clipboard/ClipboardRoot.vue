@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { Clipboard, type ClipboardRootEmits, type ClipboardRootProps } from "@ark-ui/vue/clipboard";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 interface Props extends ClipboardRootProps {

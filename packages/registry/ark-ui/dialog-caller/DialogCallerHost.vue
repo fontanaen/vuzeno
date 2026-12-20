@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { mergeProps } from "@zag-js/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import { computed, type HTMLAttributes, onMounted, onUnmounted, useId } from "vue";
 import { provideDialogCallerHostContext } from "./context";
 import DialogCallerEntry from "./DialogCallerEntry.vue";

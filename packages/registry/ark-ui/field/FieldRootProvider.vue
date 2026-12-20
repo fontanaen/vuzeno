@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Field, type FieldRootProviderProps } from "@ark-ui/vue/field";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<FieldRootProviderProps & { class?: HTMLAttributes["class"] }>();

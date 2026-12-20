@@ -4,7 +4,7 @@ import { GripVertical } from "@lucide/vue";
 import type { SplitterResizeHandleEmits, SplitterResizeHandleProps } from "reka-ui";
 import { SplitterResizeHandle, useForwardPropsEmits } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { cn } from "cnfast";
+import { cn } from "cn";
 
 const props = defineProps<SplitterResizeHandleProps & { class?: HTMLAttributes["class"]; withHandle?: boolean }>();
 const emits = defineEmits<SplitterResizeHandleEmits>();

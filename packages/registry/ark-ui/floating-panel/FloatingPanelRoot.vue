@@ -2,7 +2,7 @@
 import { useForwardPropsEmits } from "@ark-ui/vue";
 import { FloatingPanel, type FloatingPanelRootEmits, type FloatingPanelRootProps } from "@ark-ui/vue/floating-panel";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<FloatingPanelRootProps & { class?: HTMLAttributes["class"] }>();

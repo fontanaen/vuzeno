@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Slider, type SliderRootProviderProps } from "@ark-ui/vue/slider";
 import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cnfast";
+import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<SliderRootProviderProps & { class?: HTMLAttributes["class"] }>();
