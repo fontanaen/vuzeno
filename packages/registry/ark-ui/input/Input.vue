@@ -1,12 +1,17 @@
 <script setup lang="ts">
 import { ark } from "@ark-ui/vue";
-import { FieldInput, type FieldInputProps, useFieldContext } from "@ark-ui/vue/field";
+import { type FieldInputProps, useFieldContext } from "@ark-ui/vue/field";
 import { reactiveOmit } from "@vueuse/core";
 import { cn } from "cn";
 import { computed, type HTMLAttributes } from "vue";
 import { type InputVariantsProps, inputVariants } from "../input";
 
-interface Props extends Omit<FieldInputProps, "size">, InputVariantsProps {
+// Vue's `autocomplete` union is too large for TypeScript to expand through `defineProps` (TS2590).
+interface NativeInputProps {
+  autocomplete?: string;
+}
+
+interface Props extends Omit<FieldInputProps, "size" | "autocomplete">, /* @vue-ignore */ NativeInputProps, InputVariantsProps {
   class?: HTMLAttributes["class"];
   modelValue?: string | number;
   defaultValue?: string | number;

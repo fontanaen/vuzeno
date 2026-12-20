@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { Checkbox, type CheckboxContextProps } from "@ark-ui/vue/checkbox";
-import { reactiveOmit } from "@vueuse/core";
+import { Checkbox } from "@ark-ui/vue/checkbox";
 import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 

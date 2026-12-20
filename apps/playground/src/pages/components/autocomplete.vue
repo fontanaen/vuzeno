@@ -1,136 +1,113 @@
 <script setup lang="ts">
-import {
-  Autocomplete,
-  AutocompleteContent,
-  AutocompleteControl,
-  AutocompleteGroup,
-  AutocompleteInput,
-  AutocompleteItem,
-  AutocompleteLabel,
-  AutocompleteStatus,
-  AutocompleteTrigger,
-} from "@vuzeno/registry/ui/autocomplete";
-import { InputGroupAddon } from "@vuzeno/ui/components/input-group";
-import { LoaderIcon, SearchIcon } from "@lucide/vue";
-import { ref, watch } from "vue";
+import { useAsyncList } from "@ark-ui/vue";
+import { CheckIcon, LoaderIcon, SearchIcon } from "@lucide/vue";
+import { Autocomplete, type AutocompleteInputValueChangeDetails, createListCollection, useListCollection } from "@vuzeno/registry/ui/autocomplete";
+import { computed, ref } from "vue";
 
 definePage({
   name: "components.autocomplete",
 });
 
-const items = ref([
+type Item = { value: string; label: string };
+
+const items: Item[] = [
   { value: "item-1", label: "Item 1" },
   { value: "item-2", label: "Item 2" },
   { value: "item-3", label: "Item 3" },
-]);
+];
 
-const filteredItems = ref(items.value);
-
-const searchTerm = ref("");
-const searchTerm2 = ref("");
-const value = ref();
-const value2 = ref();
-
-const isLoading = ref(false);
-
-function fetchItems() {
-  isLoading.value = true;
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      isLoading.value = false;
-      filteredItems.value = items.value.filter((item) => item.label.toLowerCase().includes(searchTerm2.value.toLowerCase()));
-      resolve(items.value);
-    }, 1000);
-  });
+function containsFilter(itemString: string, filterText: string) {
+  return itemString.toLowerCase().includes(filterText.toLowerCase());
 }
 
-watch(searchTerm2, () => {
-  fetchItems();
+const value = ref<string[]>([]);
+const { collection, filter } = useListCollection<Item>({ initialItems: items, filter: containsFilter });
+
+const asyncValue = ref<string[]>([]);
+const list = useAsyncList<Item>({
+  async load({ filterText, signal }) {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+
+    if (signal?.aborted) {
+      return { items: [] };
+    }
+
+    return { items: items.filter((item) => containsFilter(item.label, filterText ?? "")) };
+  },
 });
+const asyncCollection = computed(() => createListCollection<Item>({ items: list.value.items }));
+
+function handleAsyncInputChange(details: AutocompleteInputValueChangeDetails) {
+  if (details.reason === "input-change") {
+    list.value.setFilterText(details.inputValue);
+  }
+}
 </script>
 
 <template>
-  <div class="flex flex-col gap-4">
-    <div class="flex flex-col gap-4 w-96">
-      <Autocomplete v-model="value" v-model:search-term="searchTerm" :items="items" :is-loading="isLoading">
-        <AutocompleteControl>
-          <AutocompleteInput placeholder="Search" />
-
-          <InputGroupAddon>
-            <AutocompleteTrigger as-child>
-              <SearchIcon class="size-4" />
-            </AutocompleteTrigger>
-          </InputGroupAddon>
-        </AutocompleteControl>
-
-        <AutocompleteContent class="w-96">
-          <AutocompleteStatus v-if="filteredItems.length === 0">
-            <span>No results found</span>
-          </AutocompleteStatus>
-
-          <AutocompleteGroup>
-            <AutocompleteLabel>Items</AutocompleteLabel>
-            <AutocompleteItem v-for="item in items" :key="item.value" :text-value="item.label" :value="item.value">
-              <span>{{ item.value }}</span>
-            </AutocompleteItem>
-          </AutocompleteGroup>
-        </AutocompleteContent>
-      </Autocomplete>
-
-      <Autocomplete disabled>
-        <AutocompleteControl>
-          <AutocompleteInput placeholder="Disabled" />
-
-          <InputGroupAddon>
+  <div class="flex flex-col gap-4 w-96">
+    <Autocomplete.Root v-model="value" :collection="collection" @input-value-change="filter($event.inputValue)">
+      <Autocomplete.Label>Search</Autocomplete.Label>
+      <Autocomplete.Control>
+        <Autocomplete.Indicators>
+          <Autocomplete.Trigger as-child>
             <SearchIcon class="size-4" />
-          </InputGroupAddon>
-        </AutocompleteControl>
+          </Autocomplete.Trigger>
+        </Autocomplete.Indicators>
+        <Autocomplete.Input placeholder="Search" />
+      </Autocomplete.Control>
 
-        <AutocompleteContent class="w-96">
-          <AutocompleteStatus v-if="filteredItems.length === 0">
-            <span>No results found</span>
-          </AutocompleteStatus>
+      <Autocomplete.Content>
+        <Autocomplete.Empty>No results found</Autocomplete.Empty>
+        <Autocomplete.ItemGroup v-if="collection.items.length > 0">
+          <Autocomplete.ItemGroupLabel>Items</Autocomplete.ItemGroupLabel>
+          <Autocomplete.Item v-for="item in collection.items" :key="item.value" :item="item">
+            <Autocomplete.ItemText>{{ item.label }}</Autocomplete.ItemText>
+            <Autocomplete.ItemIndicator>
+              <CheckIcon />
+            </Autocomplete.ItemIndicator>
+          </Autocomplete.Item>
+        </Autocomplete.ItemGroup>
+      </Autocomplete.Content>
+    </Autocomplete.Root>
 
-          <AutocompleteGroup>
-            <AutocompleteLabel>Items</AutocompleteLabel>
-            <AutocompleteItem v-for="item in items" :key="item.value" :text-value="item.label" :value="item.value">
-              <span>{{ item.value }}</span>
-            </AutocompleteItem>
-          </AutocompleteGroup>
-        </AutocompleteContent>
-      </Autocomplete>
+    <Autocomplete.Root :collection="collection" disabled>
+      <Autocomplete.Label>Disabled</Autocomplete.Label>
+      <Autocomplete.Control>
+        <Autocomplete.Indicators>
+          <SearchIcon class="size-4" />
+        </Autocomplete.Indicators>
+        <Autocomplete.Input placeholder="Disabled" />
+      </Autocomplete.Control>
+    </Autocomplete.Root>
 
-      <Autocomplete v-model="value2" v-model:search-term="searchTerm2" :items="filteredItems" :is-loading="isLoading" ignore-filter>
-        <AutocompleteControl>
-          <AutocompleteInput :display-value="(v) => v?.label" placeholder="Async Search" />
+    <Autocomplete.Root v-model="asyncValue" :collection="asyncCollection" @input-value-change="handleAsyncInputChange">
+      <Autocomplete.Label>Async search</Autocomplete.Label>
+      <Autocomplete.Control>
+        <Autocomplete.Indicators>
+          <SearchIcon class="size-4" />
+        </Autocomplete.Indicators>
+        <Autocomplete.Input placeholder="Async Search" />
+      </Autocomplete.Control>
 
-          <InputGroupAddon>
-            <SearchIcon class="size-4" />
-          </InputGroupAddon>
-        </AutocompleteControl>
-
-        <AutocompleteContent class="w-96">
-          <AutocompleteStatus v-if="isLoading" class="flex items-center gap-2">
-            <LoaderIcon class="size-4 animate-spin" />
-            <span>Loading...</span>
-          </AutocompleteStatus>
-
-          <AutocompleteStatus v-else-if="filteredItems.length === 0">
-            <span>No results found</span>
-          </AutocompleteStatus>
-
-          <AutocompleteStatus v-else>
-            {{ filteredItems.length }} results
-          </AutocompleteStatus>
-
-          <AutocompleteGroup v-if="filteredItems.length > 0">
-            <AutocompleteLabel>Items</AutocompleteLabel>
-            <AutocompleteItem v-for="item in filteredItems" :key="item.value" :value="item">
-              <span>{{ item.label }}</span>
-            </AutocompleteItem>
-          </AutocompleteGroup>
-        </AutocompleteContent>
-      </Autocomplete>
-    </div>
+      <Autocomplete.Content>
+        <Autocomplete.Status v-if="list.loading">
+          <LoaderIcon class="size-4 animate-spin" />
+          <span>Loading...</span>
+        </Autocomplete.Status>
+        <Autocomplete.Status v-else-if="list.items.length === 0">
+          {{ list.filterText ? "No results found" : "Start typing to search" }}
+        </Autocomplete.Status>
+        <template v-else>
+          <Autocomplete.Status>{{ list.items.length }} results</Autocomplete.Status>
+          <Autocomplete.Item v-for="item in list.items" :key="item.value" :item="item">
+            <Autocomplete.ItemText>{{ item.label }}</Autocomplete.ItemText>
+            <Autocomplete.ItemIndicator>
+              <CheckIcon />
+            </Autocomplete.ItemIndicator>
+          </Autocomplete.Item>
+        </template>
+      </Autocomplete.Content>
+    </Autocomplete.Root>
   </div>
 </template>

@@ -12,16 +12,16 @@ const countryCode = ref<string>("FR");
 const phone = ref<string>("");
 const resetOnCountryChange = ref<boolean>(false);
 
-const size = ref<"sm" | "default" | "lg">("default");
+const size = ref<"sm" | "md" | "lg">("md");
 const flagType = ref<"cdn" | "unicode">("unicode");
 
-const buttonSizes: { size: "sm" | "default" | "lg"; variant: "outline" | "default" }[] = [
+const buttonSizes: { size: "sm" | "md" | "lg"; variant: "outline" | "default" }[] = [
   {
     size: "sm",
     variant: "outline",
   },
   {
-    size: "default",
+    size: "md",
     variant: "outline",
   },
   {

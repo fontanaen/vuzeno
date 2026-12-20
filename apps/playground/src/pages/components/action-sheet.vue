@@ -1,24 +1,22 @@
 <script setup lang="ts">
-import { ActionSheet, ActionSheetCancel, ActionSheetContent, ActionSheetGroup, ActionSheetOption, ActionSheetTrigger } from "@vuzeno/registry/ui/action-sheet";
+import { ActionSheet, useActionSheet } from "@vuzeno/registry/ui/action-sheet";
 import { Button } from "@vuzeno/ui/components/button";
 import { toast } from "@vuzeno/ui/components/sonner";
-import { ref, useTemplateRef } from "vue";
+import { ref } from "vue";
 
 definePage({
   name: "components.action-sheet",
 });
 
+const options = ["option1", "option2", "option3", "option4"];
+
 const isOpen = ref<boolean>(false);
-const actionSheet = useTemplateRef<InstanceType<typeof ActionSheet>>("actionSheet");
+const actionSheet = useActionSheet();
 
 async function openActionSheet() {
-  const result = await actionSheet.value?.start<string>();
+  const result = await actionSheet.value.show();
 
-  if (!result) {
-    return;
-  }
-
-  if (result?.cancelled) {
+  if (result.cancelled) {
     toast.error(`Action sheet cancelled: ${result.cancelledReason}`);
   } else {
     toast.success(`Selected option: ${result.selectedOption}`);
@@ -28,23 +26,29 @@ async function openActionSheet() {
 
 <template>
   <div class="flex flex-col gap-4">
-
     <Button @click="openActionSheet()">Open Action Sheet #1</Button>
-    <ActionSheet v-model:open="isOpen" ref="actionSheet">
-      <ActionSheetTrigger>
-        <Button>Open Action Sheet #2</Button>
-      </ActionSheetTrigger>
-      
-      <ActionSheetContent>
-        <ActionSheetGroup>
-          <ActionSheetOption value="option1">Option 1</ActionSheetOption>
-          <ActionSheetOption value="option2">Option 2</ActionSheetOption>
-          <ActionSheetOption value="option3">Option 3</ActionSheetOption>
-          <ActionSheetOption value="option4">Option 4</ActionSheetOption>
-        </ActionSheetGroup>
-          
-        <ActionSheetCancel>Cancel</ActionSheetCancel>
-      </ActionSheetContent>
-    </ActionSheet>
+    <ActionSheet.Provider :value="actionSheet">
+      <ActionSheet.Content>
+        <ActionSheet.Group>
+          <ActionSheet.Item v-for="option in options" :key="option" :value="option">{{ option }}</ActionSheet.Item>
+        </ActionSheet.Group>
+
+        <ActionSheet.Cancel>Cancel</ActionSheet.Cancel>
+      </ActionSheet.Content>
+    </ActionSheet.Provider>
+
+    <ActionSheet.Root v-model:open="isOpen">
+      <ActionSheet.Trigger as-child>
+        <Button class="w-full">Open Action Sheet #2</Button>
+      </ActionSheet.Trigger>
+
+      <ActionSheet.Content>
+        <ActionSheet.Group>
+          <ActionSheet.Item v-for="option in options" :key="option" :value="option">{{ option }}</ActionSheet.Item>
+        </ActionSheet.Group>
+
+        <ActionSheet.Cancel>Cancel</ActionSheet.Cancel>
+      </ActionSheet.Content>
+    </ActionSheet.Root>
   </div>
 </template>

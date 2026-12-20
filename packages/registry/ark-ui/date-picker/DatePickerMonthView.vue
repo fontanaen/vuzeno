@@ -30,7 +30,7 @@ const props = withDefaults(
       <DatePickerTable>
         <DatePickerTableBody>
           <DatePickerTableRow
-            v-for="(months, id) in api.getMonthsGrid({ columns: props.columns, format: props.format })"
+            v-for="(months, id) in api.getMonthsGrid({ columns: props.columns, format: props.format as 'short' | 'long' })"
             :key="id"
           >
             <DatePickerTableCell
