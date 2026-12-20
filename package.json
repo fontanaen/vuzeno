@@ -14,6 +14,8 @@
     "docs:preview:cf": "bun run --filter=@vuzeno/docs preview:cf",
     "docs:build": "bun run --filter=@vuzeno/docs build",
     "docs:deploy": "bun run --filter=@vuzeno/docs deploy",
+    "test": "bun run --cwd packages/registry test",
+    "test:watch": "bun run --cwd packages/registry test:watch",
     "registry:build": "bun run --filter=@vuzeno/cli build",
     "prepare": "husky"
   },

@@ -8,10 +8,23 @@
   },
   "scripts": {
     "build": "shadcn-vue build --output ../../apps/docs/public/r",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "generate:ark-ui": "bun run scripts/generate-ark-ui.ts"
   },
   "devDependencies": {
-    "@types/bun": "catalog:"
+    "@tailwindcss/vite": "^4.1.16",
+    "@tanstack/vue-virtual": "^3.14.4",
+    "@types/bun": "catalog:",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vuzeno/tailwind-config": "workspace:*",
+    "axe-core": "4.14.1",
+    "playwright": "1.65.2",
+    "tailwindcss": "catalog:",
+    "vite": "8.4.4",
+    "vitest": "5.1.2",
+    "vitest-browser-vue": "3.1.0"
   },
   "peerDependencies": {
     "typescript": "^5 || ^6"
