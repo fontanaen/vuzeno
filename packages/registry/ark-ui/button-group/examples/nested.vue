@@ -21,13 +21,7 @@ import { Tooltip } from "@vuzeno/registry/ui/tooltip";
             <AudioLinesIcon />
           </Button>
         </Tooltip.Trigger>
-        <Teleport to="body">
-          <Tooltip.Positioner>
-            <Tooltip.Content>
-              Voice mode
-            </Tooltip.Content>
-          </Tooltip.Positioner>
-        </Teleport>
+        <Tooltip.Content>Voice mode</Tooltip.Content>
       </Tooltip.Root>
     </ButtonGroup>
   </ButtonGroup>

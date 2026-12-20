@@ -14,7 +14,6 @@ export const knownIssues: Record<string, string[]> = {
     "axe: button-name",
     "warn: Extraneous non-props attributes (align) were passed to component but could not be automatically inherited because component renders fragment or text or teleport root nodes.",
   ],
-  "button-group/nested": ["warn: Invalid vnode type when creating vnode: undefined."],
   "button-group/orientation": ["axe: button-name"],
   "button-group/select": ["axe: button-name"],
   "button-group/sizes": ["axe: button-name"],
@@ -236,7 +235,6 @@ export const knownIssues: Record<string, string[]> = {
   "image-cropper/rotation": ["axe: button-name"],
   "image-cropper/zoom-limits": ["axe: button-name"],
   "input-group/button": ["axe: button-name", "axe: label"],
-  "input-group/tooltip": ["warn: Invalid vnode type when creating vnode: undefined."],
   "input/field": ["warn: Extraneous non-props attributes (class, data-slot) were passed to component but could not be automatically inherited because component renders fragment or text or teleport root nodes."],
   "json-tree-view/array-data": ["axe: label-content-name-mismatch"],
   "json-tree-view/basic": ["axe: label-content-name-mismatch"],
@@ -326,7 +324,6 @@ export const knownIssues: Record<string, string[]> = {
     "warn: Extraneous non-props attributes (class, data-slot) were passed to component but could not be automatically inherited because component renders fragment or text or teleport root nodes.",
   ],
   "switch/context": ["warn: Extraneous non-props attributes (class, data-slot) were passed to component but could not be automatically inherited because component renders fragment or text or teleport root nodes."],
-  "table/basic": ["throw: ReferenceError: computed is not defined", "throw: TypeError: Cannot read properties of undefined (reading 'Root')"],
   "table/with-filters": [
     "axe: label-content-name-mismatch",
     "warn: Extraneous non-props attributes (class) were passed to component but could not be automatically inherited because component renders fragment or text or teleport root nodes.",
@@ -409,12 +406,4 @@ export const knownIssues: Record<string, string[]> = {
 };
 
 /** Examples that throw while rendering on the server, with the message of the error. */
-export const knownServerErrors: Record<string, string> = {
-  "button-group/nested": "src.replace is not a function",
-  "input-group/tooltip": "src.replace is not a function",
-  "table/basic": "computed is not defined",
-  "toc/basic": "document is not defined",
-  "toc/indicator-modes": "document is not defined",
-  "toc/turn-sharp": "document is not defined",
-  "toc/turn-straight": "document is not defined",
-};
+export const knownServerErrors: Record<string, string> = {};
