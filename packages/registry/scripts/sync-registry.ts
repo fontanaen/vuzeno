@@ -10,6 +10,7 @@ const IGNORE_FILES = new Set([".DS_Store", "README.md"]);
 const IGNORE_DIRS = new Set(["examples"]);
 const IGNORE_DEP_PACKAGES = new Set(["vue", "@vuzeno/ui"]);
 const KNOWN_NPM = new Set(["@ark-ui/vue", "@vueuse/core", "@internationalized/date", "libphonenumber-js", "cn", "class-variance-authority", "@lucide/vue", "reka-ui"]);
+const ZAG_SCOPE = "@zag-js/";
 const REGISTRY_NAMESPACE = "@vuzeno";
 
 const DEP_ORDER = ["@ark-ui/vue", "@vueuse/core", "@internationalized/date", "libphonenumber-js", "class-variance-authority", "@lucide/vue", "cn"];
@@ -84,6 +85,32 @@ function packageName(spec: string): string | null {
   return spec.split("/")[0] ?? null;
 }
 
+const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")) as { dependencies: Record<string, string> };
+
+/**
+ * Zag packages only work together when they share one version, so they are
+ * published pinned to the exact version declared in `package.json`.
+ */
+function toNpmDependency(name: string) {
+  return name.startsWith(ZAG_SCOPE) ? `${name}@${packageJson.dependencies[name]}` : name;
+}
+
+function npmImportError(pkg: string): string | null {
+  if (!pkg.startsWith(ZAG_SCOPE)) {
+    return KNOWN_NPM.has(pkg) ? null : `unknown npm package "${pkg}", add it to KNOWN_NPM in scripts/sync-registry.ts`;
+  }
+  return packageJson.dependencies[pkg] ? null : `"${pkg}" is not declared in packages/registry/package.json`;
+}
+
+function checkZagVersions(): string[] {
+  const zag = Object.entries(packageJson.dependencies).filter(([name]) => name.startsWith(ZAG_SCOPE));
+  const versions = new Set(zag.map(([, version]) => version));
+  if (versions.size <= 1 && [...versions].every((version) => /^\d+\.\d+\.\d+$/.test(version))) {
+    return [];
+  }
+  return [`Zag packages must share one exact version in packages/registry/package.json, got ${zag.map((entry) => entry.join("@")).join(", ")}`];
+}
+
 function toRegistryDependency(name: string) {
   return `${REGISTRY_NAMESPACE}/${name}`;
 }
@@ -101,9 +128,10 @@ function normalizeRegistryDependency(dep: string, knownNames: Set<string>) {
 function extractFromContent(content: string) {
   const deps = new Set<string>();
   const regDeps = new Set<string>();
-  const fromRe = /from\s+["']([^"']+)["']/g;
+  // `from "x"`, `import "x"` and `import("x")`
+  const importRe = /\b(?:from\s*|import\s*\(?\s*)["']([^"']+)["']/g;
   let match: RegExpExecArray | null;
-  while ((match = fromRe.exec(content))) {
+  while ((match = importRe.exec(content))) {
     const spec = match[1]!;
     const namespaced = spec.match(/^@vuzeno\/registry\/ui\/([a-z0-9-]+)/);
     if (namespaced) {
@@ -116,7 +144,7 @@ function extractFromContent(content: string) {
       continue;
     }
     const pkg = packageName(spec);
-    if (pkg && KNOWN_NPM.has(pkg) && !IGNORE_DEP_PACKAGES.has(pkg)) {
+    if (pkg && !IGNORE_DEP_PACKAGES.has(pkg)) {
       deps.add(pkg);
     }
   }
@@ -146,6 +174,7 @@ const folders = fs
 const knownNames = new Set(folders);
 
 const items: Item[] = [];
+const errors = checkZagVersions();
 
 for (const name of folders) {
   const folder = path.join(arkRoot, name);
@@ -162,6 +191,10 @@ for (const name of folders) {
     const content = fs.readFileSync(path.join(folder, fileName), "utf8");
     const extracted = extractFromContent(content);
     for (const dep of extracted.deps) {
+      const error = npmImportError(dep);
+      if (error) {
+        errors.push(`ark-ui/${name}/${fileName}: ${error}`);
+      }
       deps.add(dep);
     }
     for (const reg of extracted.regDeps) {
@@ -205,10 +238,15 @@ for (const name of folders) {
     type: "registry:component",
     title,
     description,
-    dependencies,
+    dependencies: dependencies.map(toNpmDependency),
     registryDependencies,
     files,
   });
+}
+
+if (errors.length > 0) {
+  console.error(`registry.json was not written, ${errors.length} dependency problem(s):\n${errors.map((error) => `  - ${error}`).join("\n")}`);
+  process.exit(1);
 }
 
 const next: Registry = {
