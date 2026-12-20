@@ -11,7 +11,7 @@
     "generate:ark-ui": "bun run scripts/generate-ark-ui.ts"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "catalog:"
   },
   "peerDependencies": {
     "typescript": "^5"
