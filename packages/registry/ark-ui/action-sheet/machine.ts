@@ -191,7 +191,11 @@ export const machine = createMachine<ActionSheetSchema>({
           const element = getInitialFocus({
             root: dom.getContentEl(scope),
           });
-          element?.focus({ preventScroll: true });
+          // `false` means: open without moving focus.
+          if (!element) {
+            return;
+          }
+          element.focus({ preventScroll: true });
         });
       },
 
