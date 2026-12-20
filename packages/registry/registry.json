@@ -2382,6 +2382,76 @@
       ]
     },
     {
+      "name": "navigation-menu",
+      "type": "registry:component",
+      "title": "Navigation Menu",
+      "description": "Vue navigation menu that groups site links into dropdown panels opened on hover, click or keyboard.",
+      "dependencies": ["@ark-ui/vue", "@vueuse/core", "@lucide/vue", "cn"],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "ark-ui/navigation-menu/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "ark-ui/navigation-menu/navigation-menu.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "ark-ui/navigation-menu/NavigationMenuArrow.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "ark-ui/navigation-menu/NavigationMenuContent.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "ark-ui/navigation-menu/NavigationMenuContext.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "ark-ui/navigation-menu/NavigationMenuIndicator.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "ark-ui/navigation-menu/NavigationMenuItem.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "ark-ui/navigation-menu/NavigationMenuItemIndicator.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "ark-ui/navigation-menu/NavigationMenuLink.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "ark-ui/navigation-menu/NavigationMenuList.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "ark-ui/navigation-menu/NavigationMenuRoot.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "ark-ui/navigation-menu/NavigationMenuRootProvider.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "ark-ui/navigation-menu/NavigationMenuTrigger.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "ark-ui/navigation-menu/NavigationMenuViewport.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "ark-ui/navigation-menu/NavigationMenuViewportPositioner.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "number-input",
       "type": "registry:component",
       "title": "Number Input",
