@@ -1,15 +1,11 @@
-import { describe, expect, it } from "vitest";
-import { page } from "vitest/browser";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("input-group");
 
 describe("InputGroup", () => {
-  it("focuses the input when an addon is clicked", async () => {
-    await render(Basic);
+  it("focuses the input when an addon is clicked", async ({ page, mountExample }) => {
+    await mountExample("input-group/basic");
     await page.getByText("12 results").click();
-    await expect.element(page.getByRole("textbox")).toHaveFocus();
+    await expect(page.getByRole("textbox")).toBeFocused();
   });
 });

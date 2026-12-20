@@ -1,24 +1,13 @@
-import { parseDate } from "@internationalized/date";
-import { describe, expect, it } from "vitest";
-import { page } from "vitest/browser";
-import { h } from "vue";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import { DatePicker } from "../index";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("date-picker");
 
 describe("DatePicker", () => {
-  it("selects a day and closes", async () => {
-    await render(() =>
-      h(DatePicker.Root, { defaultFocusedValue: parseDate("2026-03-01") }, () => [
-        h(DatePicker.Control, () => [h(DatePicker.Input), h(DatePicker.Trigger, () => "Open")]),
-        h(DatePicker.Content, () => h(DatePicker.Calendar)),
-      ]),
-    );
+  it("selects a day and closes", async ({ page, mountFixture }) => {
+    await mountFixture("date-picker/march2026");
     await page.getByRole("button", { name: /calendar/i }).click();
     await page.getByRole("button", { name: /March 17, 2026/ }).click();
-    await expect.element(page.getByRole("textbox")).toHaveValue("03/17/2026");
-    await expect.element(page.getByRole("grid")).not.toBeInTheDocument();
+    await expect(page.getByRole("textbox")).toHaveValue("03/17/2026");
+    await expect(page.getByRole("grid")).toHaveCount(0);
   });
 });

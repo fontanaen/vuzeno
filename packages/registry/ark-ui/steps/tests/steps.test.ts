@@ -1,22 +1,18 @@
-import { describe, expect, it } from "vitest";
-import { page } from "vitest/browser";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("steps");
 
 describe("Steps", () => {
-  it("walks through the steps to the end", async () => {
-    await render(Basic);
+  it("walks through the steps to the end", async ({ page, mountExample }) => {
+    await mountExample("steps/basic");
     const next = page.getByRole("button", { name: "Next" });
-    await expect.element(page.getByText("First - Contact Info")).toBeVisible();
+    await expect(page.getByText("First - Contact Info")).toBeVisible();
     await next.click();
-    await expect.element(page.getByText("Second - Date & Time")).toBeVisible();
-    await expect.element(page.getByText("First - Contact Info")).not.toBeVisible();
+    await expect(page.getByText("Second - Date & Time")).toBeVisible();
+    await expect(page.getByText("First - Contact Info")).not.toBeVisible();
     await next.click();
     await next.click();
-    await expect.element(page.getByText(/Steps Complete/)).toBeVisible();
-    await expect.element(next).toBeDisabled();
+    await expect(page.getByText(/Steps Complete/)).toBeVisible();
+    await expect(next).toBeDisabled();
   });
 });

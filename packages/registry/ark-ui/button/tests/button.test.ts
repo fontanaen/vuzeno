@@ -1,36 +1,29 @@
-import { describe, expect, it, vi } from "vitest";
-import { page } from "vitest/browser";
-import { h, ref } from "vue";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import { Button } from "../index";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("button");
 
 describe("Button", () => {
-  it("emits click, and not when disabled", async () => {
-    const onClick = vi.fn();
-    const disabled = ref(false);
-    await render(() => h(Button, { onClick, disabled: disabled.value }, () => "Save"));
+  it("emits click, and not when disabled", async ({ page, mountFixture, emitted }) => {
+    await mountFixture("button/canBeDisabled");
     await page.getByRole("button", { name: "Save" }).click();
-    expect(onClick).toHaveBeenCalledOnce();
+    expect(await emitted("click")).toHaveLength(1);
 
-    disabled.value = true;
-    await expect.element(page.getByRole("button", { name: "Save" })).toBeDisabled();
-    (page.getByRole("button", { name: "Save" }).element() as HTMLButtonElement).click();
-    expect(onClick).toHaveBeenCalledOnce();
+    await page.getByRole("button", { name: "Disable" }).click();
+    await expect(page.getByRole("button", { name: "Save" })).toBeDisabled();
+    await page.getByRole("button", { name: "Save" }).evaluate((button: HTMLButtonElement) => button.click());
+    expect(await emitted("click")).toHaveLength(1);
   });
 
-  it("lets a class override the variant", async () => {
-    await render(() => h(Button, { size: "lg", class: "h-20" }, () => "Save"));
+  it("lets a class override the variant", async ({ page, mountFixture }) => {
+    await mountFixture("button/withClass");
     const button = page.getByRole("button", { name: "Save" });
-    await expect.element(button).toHaveClass("h-20");
-    await expect.element(button).not.toHaveClass("h-10");
+    await expect(button).toContainClass("h-20");
+    await expect(button).not.toContainClass("h-10");
   });
 
-  it("renders its child with as-child", async () => {
-    await render(() => h(Button, { asChild: true }, () => h("a", { href: "/docs" }, "Docs")));
-    await expect.element(page.getByRole("link", { name: "Docs" })).toHaveAttribute("data-slot", "button");
-    await expect.element(page.getByRole("button")).not.toBeInTheDocument();
+  it("renders its child with as-child", async ({ page, mountFixture }) => {
+    await mountFixture("button/asChild");
+    await expect(page.getByRole("link", { name: "Docs" })).toHaveAttribute("data-slot", "button");
+    await expect(page.getByRole("button")).toHaveCount(0);
   });
 });

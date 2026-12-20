@@ -1,18 +1,14 @@
-import { describe, expect, it } from "vitest";
-import { page } from "vitest/browser";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("json-tree-view");
 
 describe("JsonTreeView", () => {
-  it("expands a nested value", async () => {
-    await render(Basic);
-    await expect.element(page.getByRole("tree")).toBeVisible();
-    await expect.element(page.getByRole("treeitem", { name: /John Doe/ }).last()).toBeVisible();
-    await expect.element(page.getByRole("treeitem", { name: /^city/ })).not.toBeInTheDocument();
+  it("expands a nested value", async ({ page, mountExample }) => {
+    await mountExample("json-tree-view/basic");
+    await expect(page.getByRole("tree")).toBeVisible();
+    await expect(page.getByRole("treeitem", { name: /John Doe/ }).last()).toBeVisible();
+    await expect(page.getByRole("treeitem", { name: /^city/ })).toHaveCount(0);
     await page.getByRole("treeitem", { name: /^address/ }).click();
-    await expect.element(page.getByRole("treeitem", { name: /^city/ })).toBeVisible();
+    await expect(page.getByRole("treeitem", { name: /^city/ })).toBeVisible();
   });
 });

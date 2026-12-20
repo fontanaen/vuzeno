@@ -1,20 +1,14 @@
-import { describe, expect, it } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { h } from "vue";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import { ScrollArea } from "../index";
+import { describe, describeExamples, expect, it, slot } from "../../../tests/component";
 
 await describeExamples("scroll-area");
 
 describe("ScrollArea", () => {
-  it("scrolls its viewport", async () => {
-    await render(() => h(ScrollArea.Root, { class: "h-40 w-40" }, () => h("div", { style: "height: 1000px" }, "Content")));
-    const viewport = page.getBySlot("scroll-area-viewport");
-    await expect.element(viewport).toBeVisible();
-    const element = viewport.element();
-    expect(element.scrollHeight).toBeGreaterThan(element.clientHeight);
-    await userEvent.wheel(viewport, { delta: { y: 200 } });
-    await expect.poll(() => element.scrollTop).toBeGreaterThan(0);
+  it("scrolls its viewport", async ({ page, mountFixture }) => {
+    await mountFixture("scroll-area/tallContent");
+    const viewport = page.locator(slot("scroll-area-viewport"));
+    await expect(viewport).toBeVisible();
+    await viewport.hover();
+    await page.mouse.wheel(0, 200);
+    await expect.poll(() => viewport.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
   });
 });

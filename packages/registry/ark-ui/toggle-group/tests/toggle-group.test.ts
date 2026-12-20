@@ -1,18 +1,14 @@
-import { describe, expect, it } from "vitest";
-import { page } from "vitest/browser";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("toggle-group");
 
 describe("ToggleGroup", () => {
-  it("keeps one item pressed", async () => {
-    await render(Basic);
+  it("keeps one item pressed", async ({ page, mountExample }) => {
+    await mountExample("toggle-group/basic");
     const items = page.getByRole("radio");
-    await expect.element(items.nth(0)).toBeChecked();
+    await expect(items.nth(0)).toBeChecked();
     await items.nth(2).click();
-    await expect.element(items.nth(2)).toBeChecked();
-    await expect.element(items.nth(0)).not.toBeChecked();
+    await expect(items.nth(2)).toBeChecked();
+    await expect(items.nth(0)).not.toBeChecked();
   });
 });

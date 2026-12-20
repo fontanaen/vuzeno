@@ -1,16 +1,12 @@
-import { describe, expect, it } from "vitest";
-import { page } from "vitest/browser";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
+import { describe, describeExamples, expect, it, slot } from "../../../tests/component";
 
 await describeExamples("image-cropper");
 
 describe("ImageCropper", () => {
-  it("renders a selection with its eight handles", async () => {
-    await render(Basic);
-    await expect.element(page.getByAltText("Sample")).toBeInTheDocument();
-    expect(page.getBySlot("image-cropper-selection").elements()).toHaveLength(1);
-    expect(page.getBySlot("image-cropper-handle").elements()).toHaveLength(8);
+  it("renders a selection with its eight handles", async ({ page, mountExample }) => {
+    await mountExample("image-cropper/basic");
+    await expect(page.getByAltText("Sample")).toBeAttached();
+    await expect(page.locator(slot("image-cropper-selection"))).toHaveCount(1);
+    await expect(page.locator(slot("image-cropper-handle"))).toHaveCount(8);
   });
 });

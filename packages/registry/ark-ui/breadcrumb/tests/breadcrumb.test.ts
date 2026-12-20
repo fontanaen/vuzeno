@@ -1,16 +1,12 @@
-import { describe, expect, it } from "vitest";
-import { page } from "vitest/browser";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("breadcrumb");
 
 describe("Breadcrumb", () => {
-  it("marks the current page inside a navigation landmark", async () => {
-    await render(Basic);
+  it("marks the current page inside a navigation landmark", async ({ page, mountExample }) => {
+    await mountExample("breadcrumb/basic");
     const navigation = page.getByRole("navigation", { name: "breadcrumb" });
-    await expect.element(navigation.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
-    await expect.element(navigation.getByText("Breadcrumb", { exact: true })).toHaveAttribute("aria-current", "page");
+    await expect(navigation.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+    await expect(navigation.getByText("Breadcrumb", { exact: true })).toHaveAttribute("aria-current", "page");
   });
 });

@@ -1,19 +1,15 @@
-import { describe, expect, it } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("tree-view");
 
 describe("TreeView", () => {
-  it("expands a branch and moves with the keyboard", async () => {
-    await render(Basic);
+  it("expands a branch and moves with the keyboard", async ({ page, mountExample, press }) => {
+    await mountExample("tree-view/basic");
     const branch = page.getByRole("treeitem").first();
-    await expect.element(branch).toHaveAttribute("aria-expanded", "false");
+    await expect(branch).toHaveAttribute("aria-expanded", "false");
     await page.getByRole("tree").getByRole("button").first().click();
-    await expect.element(branch).toHaveAttribute("aria-expanded", "true");
-    await userEvent.keyboard("{ArrowLeft}");
-    await expect.element(branch).toHaveAttribute("aria-expanded", "false");
+    await expect(branch).toHaveAttribute("aria-expanded", "true");
+    await press("ArrowLeft");
+    await expect(branch).toHaveAttribute("aria-expanded", "false");
   });
 });

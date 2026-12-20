@@ -1,6 +1,6 @@
+import { describe, expect, it } from "bun:test";
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
 import registry from "../registry.json";
 
 const root = path.join(import.meta.dirname, "..");

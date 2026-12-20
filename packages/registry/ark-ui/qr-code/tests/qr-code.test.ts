@@ -1,19 +1,14 @@
-import { describe, expect, it } from "vitest";
-import { h, ref } from "vue";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import { QrCode } from "../index";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("qr-code");
 
 describe("QrCode", () => {
-  it("draws a different pattern for another value", async () => {
-    const value = ref("one");
-    await render(() => h(QrCode.Root, { modelValue: value.value }, () => h(QrCode.Frame, () => h(QrCode.Pattern))));
-    const pattern = () => document.querySelector("svg path")?.getAttribute("d");
-    const first = pattern();
+  it("draws a different pattern for another value", async ({ page, mountFixture }) => {
+    await mountFixture("qr-code/canChange");
+    const pattern = page.locator("svg path");
+    const first = await pattern.getAttribute("d");
     expect(first).toBeTruthy();
-    value.value = "two";
-    await expect.poll(pattern).not.toBe(first);
+    await page.getByRole("button", { name: "Change" }).click();
+    await expect(pattern).not.toHaveAttribute("d", first!);
   });
 });

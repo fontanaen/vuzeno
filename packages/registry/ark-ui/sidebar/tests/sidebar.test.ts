@@ -1,19 +1,15 @@
-import { describe, expect, it } from "vitest";
-import { page } from "vitest/browser";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
+import { describe, describeExamples, expect, it, slot } from "../../../tests/component";
 
 await describeExamples("sidebar");
 
 describe("Sidebar", () => {
-  it("collapses and expands from its trigger", async () => {
-    await render(Basic);
-    const sidebar = page.getBySlot("sidebar");
-    await expect.element(sidebar).toHaveAttribute("data-state", "expanded");
-    await page.getBySlot("sidebar-trigger").click();
-    await expect.element(sidebar).toHaveAttribute("data-state", "collapsed");
-    await page.getBySlot("sidebar-trigger").click();
-    await expect.element(sidebar).toHaveAttribute("data-state", "expanded");
+  it("collapses and expands from its trigger", async ({ page, mountExample }) => {
+    await mountExample("sidebar/basic");
+    const sidebar = page.locator(slot("sidebar"));
+    await expect(sidebar).toHaveAttribute("data-state", "expanded");
+    await page.locator(slot("sidebar-trigger")).click();
+    await expect(sidebar).toHaveAttribute("data-state", "collapsed");
+    await page.locator(slot("sidebar-trigger")).click();
+    await expect(sidebar).toHaveAttribute("data-state", "expanded");
   });
 });

@@ -1,17 +1,13 @@
-import { describe, expect, it } from "vitest";
-import { page } from "vitest/browser";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("toast");
 
 describe("Toast", () => {
-  it("shows a toast and dismisses it", async () => {
-    await render(Basic);
+  it("shows a toast and dismisses it", async ({ page, mountExample }) => {
+    await mountExample("toast/basic");
     await page.getByRole("button", { name: "Schedule meeting" }).click();
-    await expect.element(page.getByText("Scheduled for tomorrow")).toBeVisible();
+    await expect(page.getByText("Scheduled for tomorrow", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Dismiss notification" }).click();
-    await expect.element(page.getByText("Scheduled for tomorrow")).not.toBeInTheDocument();
+    await expect(page.getByText("Scheduled for tomorrow", { exact: true })).toHaveCount(0);
   });
 });
