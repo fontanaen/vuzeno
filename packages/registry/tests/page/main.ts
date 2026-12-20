@@ -19,9 +19,10 @@ function nextFrames() {
   return new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
 }
 
-/** Replaces what the previous test left on the page. */
-function replaceApp(component: Component, setup?: (app: App) => void) {
+/** Removes what the previous test left on the page. */
+function clearPage() {
   app?.unmount();
+  app = undefined;
   document.body.replaceChildren();
   // A scroll lock or an open dialog leaves styles and attributes on these two.
   for (const element of [document.documentElement, document.body]) {
@@ -33,7 +34,9 @@ function replaceApp(component: Component, setup?: (app: App) => void) {
   }
   clearEmitted();
   window.scrollTo(0, 0);
+}
 
+function mountApp(component: Component, setup?: (app: App) => void) {
   const container = document.createElement("div");
   document.body.append(container);
   app = createApp(component);
@@ -63,7 +66,8 @@ async function loadFixture(id: string) {
  * that is overwritten with the initial value.
  */
 async function mount(component: Component) {
-  replaceApp(component);
+  clearPage();
+  mountApp(component);
   await nextFrames();
 }
 
@@ -111,11 +115,15 @@ async function checkExample(id: string): Promise<Issue[]> {
   const issues = new Map<string, string>();
   const report = (issue: string, detail = "") => void (issues.has(issue) || issues.set(issue, detail));
 
+  // The previous component may still render while the example loads, so it must be gone before the console is watched.
+  const example = await loadExample(id);
+  clearPage();
+
   const { warn, error } = console;
   console.warn = (...args) => report(`warn: ${warningMessage(args)}`, args.map(String).join(" "));
   console.error = (...args) => report(`error: ${warningMessage(args)}`, args.map(String).join(" "));
   try {
-    replaceApp(await loadExample(id), ({ config }) => {
+    mountApp(example, ({ config }) => {
       config.errorHandler = (cause) => report(`throw: ${cause}`, cause instanceof Error ? cause.stack : "");
     });
     await settle();
