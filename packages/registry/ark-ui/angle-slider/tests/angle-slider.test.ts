@@ -1,17 +1,13 @@
-import { describe, expect, it } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("angle-slider");
 
 describe("AngleSlider", () => {
-  it("changes the angle with the keyboard", async () => {
-    await render(Basic);
+  it("changes the angle with the keyboard", async ({ page, mountExample, press }) => {
+    await mountExample("angle-slider/basic");
     const slider = page.getByRole("slider");
-    (slider.element() as HTMLElement).focus();
-    await userEvent.keyboard("{ArrowRight}{ArrowRight}");
-    await expect.element(slider).toHaveAttribute("aria-valuenow", "2");
+    await slider.focus();
+    await press("ArrowRight", "ArrowRight");
+    await expect(slider).toHaveAttribute("aria-valuenow", "2");
   });
 });

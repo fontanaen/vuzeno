@@ -20,10 +20,6 @@ jobs:
         uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: ^22.22.3
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
@@ -31,7 +27,7 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Install Chromium
-        run: bunx playwright install --with-deps --only-shell chromium
+        run: bunx --bun playwright install --with-deps --only-shell chromium
         working-directory: packages/registry
       - name: Test components
         run: bun run test

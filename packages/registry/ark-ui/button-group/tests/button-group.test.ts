@@ -1,16 +1,12 @@
-import { describe, expect, it } from "vitest";
-import { page } from "vitest/browser";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("button-group");
 
 describe("ButtonGroup", () => {
-  it("groups its buttons under one name", async () => {
-    await render(Basic);
+  it("groups its buttons under one name", async ({ page, mountExample }) => {
+    await mountExample("button-group/basic");
     const group = page.getByRole("group", { name: "Actions" });
-    await expect.element(group).toBeVisible();
-    expect(group.getByRole("button").elements()).toHaveLength(3);
+    await expect(group).toBeVisible();
+    await expect(group.getByRole("button")).toHaveCount(3);
   });
 });

@@ -1,20 +1,16 @@
-import { describe, expect, it } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("listbox");
 
 describe("Listbox", () => {
-  it("selects with the mouse and the keyboard", async () => {
-    await render(Basic);
+  it("selects with the mouse and the keyboard", async ({ page, mountExample, press }) => {
+    await mountExample("listbox/basic");
     const canada = page.getByRole("option", { name: "Canada" });
     await canada.click();
-    await expect.element(canada).toHaveAttribute("aria-selected", "true");
+    await expect(canada).toHaveAttribute("aria-selected", "true");
 
-    await userEvent.keyboard("{ArrowDown}{Enter}");
-    await expect.element(page.getByRole("option", { name: "Australia" })).toHaveAttribute("aria-selected", "true");
-    await expect.element(canada).toHaveAttribute("aria-selected", "false");
+    await press("ArrowDown", "Enter");
+    await expect(page.getByRole("option", { name: "Australia" })).toHaveAttribute("aria-selected", "true");
+    await expect(canada).toHaveAttribute("aria-selected", "false");
   });
 });

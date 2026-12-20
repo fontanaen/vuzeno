@@ -1,17 +1,13 @@
-import { describe, expect, it } from "vitest";
-import { page } from "vitest/browser";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("toggle");
 
 describe("Toggle", () => {
-  it("toggles its pressed state", async () => {
-    await render(Basic);
+  it("toggles its pressed state", async ({ page, mountExample }) => {
+    await mountExample("toggle/basic");
     const toggle = page.getByRole("button");
-    await expect.element(toggle).toHaveAttribute("aria-pressed", "false");
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
     await toggle.click();
-    await expect.element(toggle).toHaveAttribute("aria-pressed", "true");
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
   });
 });

@@ -1,16 +1,11 @@
-import { describe, expect, it } from "vitest";
-import { page } from "vitest/browser";
-import { h } from "vue";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import { Skeleton } from "../index";
+import { describe, describeExamples, expect, it, slot } from "../../../tests/component";
 
 await describeExamples("skeleton");
 
 describe("Skeleton", () => {
-  it("merges the class", async () => {
-    await render(() => h(Skeleton, { class: "size-12" }));
-    await expect.element(page.getBySlot("skeleton")).toHaveClass("size-12");
-    expect(page.getBySlot("skeleton").element().getBoundingClientRect().width).toBe(48);
+  it("merges the class", async ({ page, mountFixture }) => {
+    await mountFixture("skeleton/withClass");
+    await expect(page.locator(slot("skeleton"))).toContainClass("size-12");
+    expect(await page.locator(slot("skeleton")).boundingBox()).toMatchObject({ width: 48 });
   });
 });

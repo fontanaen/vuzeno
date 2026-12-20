@@ -1,28 +1,21 @@
-import { describe, expect, it, vi } from "vitest";
-import { page } from "vitest/browser";
-import { h } from "vue";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import { Input } from "../index";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("input");
 
 describe("Input", () => {
-  it("shows its value, emits input and merges the class", async () => {
-    const onInput = vi.fn();
-    await render(() => h(Input, { modelValue: "Ada", onInput, class: "h-20" }));
+  it("shows its value, emits input and merges the class", async ({ page, mountFixture, emitted }) => {
+    await mountFixture("input/withValue");
     const input = page.getByRole("textbox");
-    await expect.element(input).toHaveValue("Ada");
-    await expect.element(input).toHaveClass("h-20");
+    await expect(input).toHaveValue("Ada");
+    await expect(input).toContainClass("h-20");
     await input.fill("Grace");
-    expect(onInput).toHaveBeenCalled();
+    expect(await emitted("input")).not.toHaveLength(0);
   });
 
   // Input declares `update:modelValue` and never emits it.
-  it.fails("supports v-model", async () => {
-    const onUpdate = vi.fn();
-    await render(() => h(Input, { modelValue: "Ada", "onUpdate:modelValue": onUpdate }));
+  it.failing("supports v-model", async ({ page, mountFixture, emitted }) => {
+    await mountFixture("input/vModel");
     await page.getByRole("textbox").fill("Grace");
-    expect(onUpdate).toHaveBeenCalledWith("Grace");
+    expect(await emitted("update:modelValue")).toContain("Grace");
   });
 });

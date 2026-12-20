@@ -1,18 +1,14 @@
-import { describe, expect, it } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("drawer");
 
 describe("Drawer", () => {
-  it("opens, and closes on Escape", async () => {
-    await render(Basic);
+  it("opens, and closes on Escape", async ({ page, mountExample, press }) => {
+    await mountExample("drawer/basic");
     await page.getByRole("button", { name: "Open" }).first().click();
     const drawer = page.getByRole("dialog", { name: "Drawer Title" });
-    await expect.element(drawer).toBeVisible();
-    await userEvent.keyboard("{Escape}");
-    await expect.element(drawer).not.toBeInTheDocument();
+    await expect(drawer).toBeVisible();
+    await press("Escape");
+    await expect(drawer).toHaveCount(0);
   });
 });

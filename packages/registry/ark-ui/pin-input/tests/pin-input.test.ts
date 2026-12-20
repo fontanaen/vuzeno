@@ -1,21 +1,15 @@
-import { describe, expect, it, vi } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { type Component, h } from "vue";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import { PinInput } from "../index";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("pin-input");
 
 describe("PinInput", () => {
-  it("moves to the next input and completes", async () => {
-    const onValueComplete = vi.fn();
-    await render(() => h(PinInput.Root, { onValueComplete }, () => h(PinInput.Control, () => [0, 1, 2].map((index) => h(PinInput.Input as Component, { index })))));
+  it("moves to the next input and completes", async ({ page, mountFixture, emitted, type }) => {
+    await mountFixture("pin-input/threeDigits");
     const inputs = page.getByRole("textbox");
     await inputs.nth(0).click();
-    await userEvent.keyboard("12");
-    await expect.element(inputs.nth(2)).toHaveFocus();
-    await userEvent.keyboard("3");
-    await expect.poll(() => onValueComplete.mock.lastCall?.[0].valueAsString).toBe("123");
+    await type("12");
+    await expect(inputs.nth(2)).toBeFocused();
+    await type("3");
+    await expect.poll(async () => (await emitted("valueComplete")).at(-1)).toMatchObject({ valueAsString: "123" });
   });
 });

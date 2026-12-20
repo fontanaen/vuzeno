@@ -326,7 +326,7 @@ export const knownIssues: Record<string, string[]> = {
     "warn: Extraneous non-props attributes (class, data-slot) were passed to component but could not be automatically inherited because component renders fragment or text or teleport root nodes.",
   ],
   "switch/context": ["warn: Extraneous non-props attributes (class, data-slot) were passed to component but could not be automatically inherited because component renders fragment or text or teleport root nodes."],
-  "table/basic": ["throw: ReferenceError: computed is not defined", "throw: TypeError: Cannot read properties of undefined (reading 'Root')"],
+  "table/basic": ["throw: ReferenceError: computed is not defined", "warn: Component is missing template or render function: [object Object]"],
   "table/with-filters": [
     "axe: label-content-name-mismatch",
     "warn: Extraneous non-props attributes (class) were passed to component but could not be automatically inherited because component renders fragment or text or teleport root nodes.",

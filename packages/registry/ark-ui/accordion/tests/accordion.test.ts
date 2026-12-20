@@ -1,30 +1,26 @@
-import { describe, expect, it } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("accordion");
 
 describe("Accordion", () => {
-  it("opens one item at a time", async () => {
-    await render(Basic);
+  it("opens one item at a time", async ({ page, mountExample }) => {
+    await mountExample("accordion/basic");
     const first = page.getByRole("button", { name: "What is Ark UI?" });
     const second = page.getByRole("button", { name: "How to get started?" });
 
     await first.click();
-    await expect.element(first).toHaveAttribute("aria-expanded", "true");
-    await expect.element(page.getByText(/A headless component library/)).toBeVisible();
+    await expect(first).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByText(/A headless component library/)).toBeVisible();
 
     await second.click();
-    await expect.element(second).toHaveAttribute("aria-expanded", "true");
-    await expect.element(first).toHaveAttribute("aria-expanded", "false");
+    await expect(second).toHaveAttribute("aria-expanded", "true");
+    await expect(first).toHaveAttribute("aria-expanded", "false");
   });
 
-  it("moves between triggers with the arrow keys", async () => {
-    await render(Basic);
+  it("moves between triggers with the arrow keys", async ({ page, mountExample, press }) => {
+    await mountExample("accordion/basic");
     await page.getByRole("button", { name: "What is Ark UI?" }).click();
-    await userEvent.keyboard("{ArrowDown}");
-    await expect.element(page.getByRole("button", { name: "How to get started?" })).toHaveFocus();
+    await press("ArrowDown");
+    await expect(page.getByRole("button", { name: "How to get started?" })).toBeFocused();
   });
 });

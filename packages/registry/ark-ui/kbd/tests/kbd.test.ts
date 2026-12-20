@@ -1,14 +1,10 @@
-import { describe, expect, it } from "vitest";
-import { page } from "vitest/browser";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("kbd");
 
 describe("Kbd", () => {
-  it("renders kbd elements", async () => {
-    await render(Basic);
-    expect(page.getByText("Ctrl").element().tagName).toBe("KBD");
+  it("renders kbd elements", async ({ page, mountExample }) => {
+    await mountExample("kbd/basic");
+    await expect(page.locator("kbd").getByText("Ctrl", { exact: true })).toBeVisible();
   });
 });

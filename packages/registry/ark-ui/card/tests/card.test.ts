@@ -1,17 +1,13 @@
-import { describe, expect, it } from "vitest";
-import { page } from "vitest/browser";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("card");
 
 describe("Card", () => {
-  it("renders its parts and merges the class", async () => {
-    await render(Basic);
-    await expect.element(page.getByText("Marketing-site")).toBeVisible();
-    await expect.element(page.getByText("Production environment")).toBeVisible();
-    await expect.element(page.getByRole("button", { name: "Redeploy" })).toBeVisible();
-    expect(page.getByText("Marketing-site").element().closest(".w-\\[350px\\]")).not.toBeNull();
+  it("renders its parts and merges the class", async ({ page, mountExample }) => {
+    await mountExample("card/basic");
+    await expect(page.getByText("Marketing-site")).toBeVisible();
+    await expect(page.getByText("Production environment")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Redeploy" })).toBeVisible();
+    await expect(page.locator(".w-\\[350px\\]").getByText("Marketing-site")).toBeVisible();
   });
 });

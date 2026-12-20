@@ -1,18 +1,18 @@
-import { describe, expect, it } from "vitest";
-import { commands, page } from "vitest/browser";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
+import { describe, describeExamples, expect, it, slot } from "../../../tests/component";
 
 await describeExamples("signature-pad");
 
 describe("SignaturePad", () => {
-  it("draws a stroke and clears it", async () => {
-    await render(Basic);
-    const paths = () => document.querySelectorAll('[data-part="segment"] path').length;
-    await commands.drag('[data-slot="signature-pad-control"]', [20, 20], [120, 60]);
-    await expect.poll(paths).toBe(1);
+  it("draws a stroke and clears it", async ({ page, mountExample }) => {
+    await mountExample("signature-pad/basic");
+    const paths = page.locator('[data-part="segment"] path');
+    const { x, y } = (await page.locator(slot("signature-pad-control")).boundingBox())!;
+    await page.mouse.move(x + 20, y + 20);
+    await page.mouse.down();
+    await page.mouse.move(x + 120, y + 60, { steps: 10 });
+    await page.mouse.up();
+    await expect(paths).toHaveCount(1);
     await page.getByRole("button", { name: /clear/i }).click();
-    await expect.poll(paths).toBe(0);
+    await expect(paths).toHaveCount(0);
   });
 });

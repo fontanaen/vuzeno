@@ -1,31 +1,25 @@
-import { describe, expect, it } from "vitest";
-import { page } from "vitest/browser";
-import { h } from "vue";
-import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
-import Basic from "../examples/basic.vue";
-import { DialogCaller } from "../index";
+import { describe, describeExamples, expect, it } from "../../../tests/component";
 
 await describeExamples("dialog-caller");
 
 describe("DialogCaller", () => {
-  it("resolves the call when the user confirms", async () => {
-    await render(() => [h(Basic), h(DialogCaller.Host)]);
+  it("resolves the call when the user confirms", async ({ page, mountFixture }) => {
+    await mountFixture("dialog-caller/withHost");
     const row = page.getByRole("row", { name: /Design specs/ });
     await row.getByRole("button").click();
-    await expect.element(page.getByRole("dialog", { name: "Delete Design specs?" })).toBeVisible();
+    await expect(page.getByRole("dialog", { name: "Delete Design specs?" })).toBeVisible();
 
     await page.getByRole("button", { name: "Delete" }).click();
-    await expect.element(row).not.toBeInTheDocument();
-    await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+    await expect(row).toHaveCount(0);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
-  it("leaves everything in place when the user cancels", async () => {
-    await render(() => [h(Basic), h(DialogCaller.Host)]);
+  it("leaves everything in place when the user cancels", async ({ page, mountFixture }) => {
+    await mountFixture("dialog-caller/withHost");
     const row = page.getByRole("row", { name: /Design specs/ });
     await row.getByRole("button").click();
     await page.getByRole("button", { name: "Cancel" }).click();
-    await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
-    await expect.element(row).toBeVisible();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(row).toBeVisible();
   });
 });
