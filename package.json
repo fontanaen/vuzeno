@@ -32,13 +32,13 @@
       "@vueuse/core": "^14.1.0",
       "@ark-ui/vue": "5.40.3",
       "reka-ui": "2.9.2",
-      "vue": "3.5.39",
+      "vue": "3.5.48",
       "@internationalized/date": "^3.12.4",
       "libphonenumber-js": "^1.12.34"
     }
   },
   "overrides": {
-    "vue": "3.5.39"
+    "vue": "3.5.48"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",

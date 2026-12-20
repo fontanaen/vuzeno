@@ -19,8 +19,10 @@ export default defineNuxtConfig({
     "@nuxt/fonts",
     "nuxt-llms",
     "@nuxtjs/sitemap",
-    // Runs after content/mdc so we can drop optimizeDeps includes Bun can't resolve
-    // (`parent > child` nested paths don't match bun's flat .bun store).
+    // Dev only. @nuxtjs/mdc adds `@nuxtjs/mdc > dep` entries to optimizeDeps.include, but it is a
+    // transitive dependency that Bun's isolated install doesn't expose to apps/docs, so Vite can't
+    // resolve them and Nuxt warns (NUXT_B7002). The docs never load these deps in the browser.
+    // Still needed with Nuxt 4.7.1, @nuxt/content 3.17.0 and @nuxtjs/mdc 0.23.7.
     (_options, nuxt) => {
       nuxt.hook("vite:extendConfig", (config) => {
         if (!config.optimizeDeps?.include) {
@@ -55,11 +57,6 @@ export default defineNuxtConfig({
       },
     },
 
-    // Avoid Nuxt 4.5 fs payload-cache collisions in dev (EEXIST/ENOTDIR on .nuxt/cache/nuxt/payload).
-    // https://github.com/nuxt/nuxt/issues/34961
-    devStorage: {
-      "cache:nuxt:payload": { driver: "memory" },
-    },
     prerender: {
       crawlLinks: true,
       routes: ["/"],
@@ -70,14 +67,6 @@ export default defineNuxtConfig({
     },
     rollupConfig: {
       maxParallelFileOps: 8,
-    },
-  },
-
-  // Nuxt 4.5 ships check-if-page-unused with `export { plugin as default }`, which its own
-  // B2005 detector misreads and replaces with a noop — drop it until fixed upstream.
-  hooks: {
-    "app:resolve"(app) {
-      app.plugins = app.plugins.filter((plugin) => !plugin.src?.includes("check-if-page-unused"));
     },
   },
 
