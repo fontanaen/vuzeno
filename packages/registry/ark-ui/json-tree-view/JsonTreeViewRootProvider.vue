@@ -3,33 +3,17 @@ import { useForwardProps } from "@ark-ui/vue";
 import { JsonTreeView, type JsonTreeViewRootProviderProps } from "@ark-ui/vue/json-tree-view";
 import { reactiveOmit } from "@vueuse/core";
 import { cn } from "cn";
-import { type HTMLAttributes, isRef } from "vue";
+import type { HTMLAttributes } from "vue";
 
 const props = defineProps<JsonTreeViewRootProviderProps & { class?: HTMLAttributes["class"] }>();
 
-const delegatedProps = reactiveOmit(props, "class", "value");
+const delegatedProps = reactiveOmit(props, "class");
 const forwarded = useForwardProps(delegatedProps);
-
-/**
- * Ark's JsonTreeView.RootProvider reads `value.value` (expects a ComputedRef),
- * but Vue template bindings unwrap refs. Re-expose a plain getter object so
- * `.value` resolves whether the parent passed a ref or an unwrapped API.
- */
-const arkValue = {
-  get value() {
-    const value = props.value as unknown;
-    if (isRef(value)) {
-      return value.value;
-    }
-    return value;
-  },
-};
 </script>
 
 <template>
   <JsonTreeView.RootProvider
     v-bind="forwarded"
-    :value="(arkValue as never)"
     :class="cn(
       'w-full font-mono text-foreground',
       '[--json-string:oklch(0.45_0.14_145)] [--json-number:oklch(0.5_0.14_250)] [--json-boolean:oklch(0.5_0.16_300)]',

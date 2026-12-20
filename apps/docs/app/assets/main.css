@@ -9,6 +9,8 @@
 @source "../../../../packages/registry";
 
 body {
+  /* Zag positions the tour backdrop against the body, which must span the whole page. */
+  position: relative;
   font-family: "Geist Variable", sans-serif;
 }
 

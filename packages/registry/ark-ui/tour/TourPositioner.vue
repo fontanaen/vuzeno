@@ -9,9 +9,10 @@ const props = defineProps<{ class?: HTMLAttributes["class"] }>();
 <template>
   <Tour.Positioner
     :class="cn(
-      'data-[type=dialog]:fixed data-[type=dialog]:inset-0 data-[type=dialog]:z-(--z-index) data-[type=dialog]:m-auto',
+      '[--tour-z-index:50] z-[calc(var(--tour-z-index)+var(--tour-layer))]',
+      'data-[type=dialog]:fixed data-[type=dialog]:inset-0 data-[type=dialog]:m-auto',
       'data-[type=dialog]:flex data-[type=dialog]:w-full data-[type=dialog]:items-center data-[type=dialog]:justify-center',
-      'data-[type=floating]:fixed data-[type=floating]:z-(--z-index)',
+      'data-[type=floating]:fixed',
       'data-[type=floating]:data-[placement*=bottom]:bottom-6',
       'data-[type=floating]:data-[placement*=top]:top-6',
       'data-[type=floating]:data-[placement*=end]:inset-e-6',

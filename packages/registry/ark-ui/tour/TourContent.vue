@@ -10,7 +10,7 @@ const props = defineProps<{ class?: HTMLAttributes["class"] }>();
   <Tour.Content
     :class="cn(
       '[--arrow-background:var(--popover)] [--arrow-size:10px]',
-      'relative z-[calc(50+var(--layer-index,0))]',
+      'relative z-[calc(var(--tour-z-index)+var(--tour-layer))]',
       'flex w-80 flex-col gap-1 rounded-md border border-accent bg-popover p-5 outline-none',
       'drop-shadow-[0_4px_12px_rgba(0,0,0,0.15)]',
       'data-[type=dialog]:w-[400px]',

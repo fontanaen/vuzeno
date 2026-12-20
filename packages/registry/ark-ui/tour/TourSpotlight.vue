@@ -8,7 +8,10 @@ const props = defineProps<{ class?: HTMLAttributes["class"] }>();
 
 <template>
   <Tour.Spotlight
-    :class="cn('rounded', props.class)"
+    :class="cn(
+      '[--tour-z-index:50] z-[calc(var(--tour-z-index)+var(--tour-layer))] rounded',
+      props.class,
+    )"
     data-slot="tour-spotlight"
   >
     <slot />
