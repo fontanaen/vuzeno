@@ -2,8 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { h } from "vue";
 import { describeExamples } from "../../../tests/examples";
-import { render } from "../../../tests/render";
+import { nextFrames, render } from "../../../tests/render";
 import Basic from "../examples/basic.vue";
+import RadioGroup from "../examples/radio-group.vue";
 import { Menu } from "../index";
 
 await describeExamples("menu");
@@ -18,12 +19,28 @@ describe("Menu", () => {
     expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ value: "open" }));
   });
 
-  // Menu.Item passes `closeOnSelect: false` when the prop is absent, because Vue casts a missing boolean to false.
-  it.fails("closes once an item is selected", async () => {
+  it("closes once an item is selected", async () => {
     await render(Basic);
     await page.getByRole("button", { name: "File" }).click();
     await page.getByRole("menuitem", { name: "Save", exact: true }).click();
     await expect.element(page.getByRole("menu"), { timeout: 500 }).not.toBeInTheDocument();
+  });
+
+  it("stays open when closeOnSelect is false", async () => {
+    const onSelect = vi.fn();
+    await render(() => h(Menu.Root, { onSelect }, () => [h(Menu.Trigger, () => "File"), h(Menu.Content, () => h(Menu.Item, { value: "new", closeOnSelect: false }, () => "New"))]));
+    await page.getByRole("button", { name: "File" }).click();
+    await page.getByRole("menuitem", { name: "New" }).click();
+    expect(onSelect).toHaveBeenCalled();
+    await nextFrames();
+    await expect.element(page.getByRole("menu")).toBeVisible();
+  });
+
+  it("closes once a radio item is selected", async () => {
+    await render(RadioGroup);
+    await page.getByRole("button", { name: "Sort" }).click();
+    await page.getByRole("menuitemradio", { name: "Size" }).click();
+    await expect.element(page.getByRole("menu")).not.toBeInTheDocument();
   });
 
   it("closes on Escape and returns the focus", async () => {

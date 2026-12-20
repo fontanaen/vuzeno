@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { h } from "vue";
 import { describeExamples } from "../../../tests/examples";
 import { render } from "../../../tests/render";
 import Basic from "../examples/basic.vue";
+import { Accordion } from "../index";
 
 await describeExamples("accordion");
 
@@ -26,5 +28,12 @@ describe("Accordion", () => {
     await page.getByRole("button", { name: "What is Ark UI?" }).click();
     await userEvent.keyboard("{ArrowDown}");
     await expect.element(page.getByRole("button", { name: "How to get started?" })).toHaveFocus();
+  });
+
+  it("disables every item from the root, unless an item sets its own value", async () => {
+    const item = (value: string, props = {}) => h(Accordion.Item, { value, ...props }, () => h(Accordion.ItemTrigger, () => value));
+    await render(() => h(Accordion.Root, { disabled: true }, () => [item("First"), item("Second", { disabled: false })]));
+    await expect.element(page.getByRole("button", { name: "First" })).toBeDisabled();
+    await expect.element(page.getByRole("button", { name: "Second" })).toBeEnabled();
   });
 });

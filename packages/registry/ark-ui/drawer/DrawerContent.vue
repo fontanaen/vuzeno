@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useForwardProps } from "@ark-ui/vue";
 import { Drawer, type DrawerContentProps } from "@ark-ui/vue/drawer";
 import { reactiveOmit } from "@vueuse/core";
 import { cn } from "cn";
@@ -6,7 +7,8 @@ import type { HTMLAttributes } from "vue";
 
 const props = defineProps<DrawerContentProps & { class?: HTMLAttributes["class"] }>();
 
-const contentProps = reactiveOmit(props, "class");
+const delegatedProps = reactiveOmit(props, "class");
+const forwarded = useForwardProps(delegatedProps);
 </script>
 
 <template>
@@ -25,7 +27,7 @@ const contentProps = reactiveOmit(props, "class");
       data-slot="drawer-positioner"
     >
       <Drawer.Content
-        v-bind="contentProps"
+        v-bind="forwarded"
         :class="cn(
           '[--bleed:3rem]',
           'relative flex h-full w-full max-h-[96svh] flex-col px-5 outline-none',
