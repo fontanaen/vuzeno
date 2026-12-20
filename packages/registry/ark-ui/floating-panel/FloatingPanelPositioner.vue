@@ -8,7 +8,7 @@ const props = defineProps<{ class?: HTMLAttributes["class"] }>();
 
 <template>
   <FloatingPanel.Positioner
-    :class="cn('z-10', props.class)"
+    :class="cn('z-[calc(10+var(--z-index,0))]', props.class)"
     data-slot="floating-panel-positioner"
   >
     <slot />
