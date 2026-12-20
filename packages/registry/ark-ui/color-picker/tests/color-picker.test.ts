@@ -13,4 +13,10 @@ describe("ColorPicker", () => {
     await page.locator(slot("color-picker-trigger")).click();
     await expect(page.getByRole("slider", { name: "hue" })).toHaveAttribute("aria-valuenow", "120");
   });
+
+  it("keeps the alpha channel of a swatch unless respectAlpha is false", async ({ page, mountFixture }) => {
+    await mountFixture("color-picker/swatches");
+    await expect(page.getByTestId("default")).toHaveCSS("background-color", "rgba(255, 0, 0, 0.5)");
+    await expect(page.getByTestId("opaque")).toHaveCSS("background-color", "rgb(255, 0, 0)");
+  });
 });

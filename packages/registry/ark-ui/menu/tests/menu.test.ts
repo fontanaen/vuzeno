@@ -11,12 +11,27 @@ describe("Menu", () => {
     await expect.poll(() => emitted("select")).toEqual([expect.objectContaining({ value: "open" })]);
   });
 
-  // Menu.Item passes `closeOnSelect: false` when the prop is absent, because Vue casts a missing boolean to false.
-  it.failing("closes once an item is selected", async ({ page, mountExample }) => {
+  it("closes once an item is selected", async ({ page, mountExample }) => {
     await mountExample("menu/basic");
     await page.getByRole("button", { name: "File" }).click();
     await page.getByRole("menuitem", { name: "Save", exact: true }).click();
-    await expect(page.getByRole("menu")).toHaveCount(0, { timeout: 500 });
+    await expect(page.getByRole("menu")).toHaveCount(0);
+  });
+
+  it("closes once a radio item is selected", async ({ page, mountExample }) => {
+    await mountExample("menu/radio-group");
+    await page.getByRole("button", { name: "Sort" }).click();
+    await page.getByRole("menuitemradio", { name: "Size" }).click();
+    await expect(page.getByRole("menu")).toHaveCount(0);
+  });
+
+  it("stays open when closeOnSelect is false", async ({ page, mountFixture, emitted }) => {
+    await mountFixture("menu/staysOpen");
+    await page.getByRole("button", { name: "File" }).click();
+    await page.getByRole("menuitem", { name: "New" }).click();
+    await expect.poll(() => emitted("select")).toHaveLength(1);
+    await page.evaluate(() => window.testPage.nextFrames());
+    await expect(page.getByRole("menu")).toBeVisible();
   });
 
   it("closes on Escape and returns the focus", async ({ page, mountExample, press }) => {

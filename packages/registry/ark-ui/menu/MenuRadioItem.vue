@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useForwardProps } from "@ark-ui/vue";
 import { Menu, type MenuRadioItemProps } from "@ark-ui/vue/menu";
 import { reactiveOmit } from "@vueuse/core";
 import { cn } from "cn";
@@ -7,12 +8,13 @@ import { RadioGroup } from "../radio-group";
 
 const props = defineProps<MenuRadioItemProps & { class?: HTMLAttributes["class"] }>();
 
-const radioItemProps = reactiveOmit(props, "class");
+const delegatedProps = reactiveOmit(props, "class");
+const forwarded = useForwardProps(delegatedProps);
 </script>
 
 <template>
   <Menu.RadioItem
-    v-bind="radioItemProps"
+    v-bind="forwarded"
     :class="cn(
       'flex items-center gap-2 rounded-sm p-2 text-sm leading-5 outline-none select-none',
       'data-highlighted:bg-muted',

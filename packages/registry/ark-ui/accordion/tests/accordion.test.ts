@@ -23,4 +23,10 @@ describe("Accordion", () => {
     await press("ArrowDown");
     await expect(page.getByRole("button", { name: "How to get started?" })).toBeFocused();
   });
+
+  it("disables every item from the root, unless an item sets its own value", async ({ page, mountFixture }) => {
+    await mountFixture("accordion/disabled");
+    await expect(page.getByRole("button", { name: "First" })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Second" })).toBeEnabled();
+  });
 });

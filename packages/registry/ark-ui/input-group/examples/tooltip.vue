@@ -15,13 +15,7 @@ import { Tooltip } from "@vuzeno/registry/ui/tooltip";
               <InfoIcon />
             </InputGroup.Button>
           </Tooltip.Trigger>
-          <Teleport to="body">
-            <Tooltip.Positioner>
-              <Tooltip.Content>
-                Your API key is available in your account settings.
-              </Tooltip.Content>
-            </Tooltip.Positioner>
-          </Teleport>
+          <Tooltip.Content>Your API key is available in your account settings.</Tooltip.Content>
         </Tooltip.Root>
       </InputGroup.Addon>
     </InputGroup.Root>
@@ -35,13 +29,7 @@ import { Tooltip } from "@vuzeno/registry/ui/tooltip";
               <EyeIcon />
             </InputGroup.Button>
           </Tooltip.Trigger>
-          <Teleport to="body">
-            <Tooltip.Positioner>
-              <Tooltip.Content>
-                Show password
-              </Tooltip.Content>
-            </Tooltip.Positioner>
-          </Teleport>
+          <Tooltip.Content>Show password</Tooltip.Content>
         </Tooltip.Root>
       </InputGroup.Addon>
     </InputGroup.Root>

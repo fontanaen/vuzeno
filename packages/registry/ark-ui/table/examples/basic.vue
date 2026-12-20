@@ -2,6 +2,7 @@
 import { CircleCheckIcon, CircleDashedIcon, CircleXIcon, ClockIcon, CreditCardIcon, DollarSignIcon, FileIcon } from "@lucide/vue";
 import { Badge } from "@vuzeno/registry/ui/badge";
 import { Table } from "@vuzeno/registry/ui/table";
+import { computed } from "vue";
 
 const statuses = {
   paid: {

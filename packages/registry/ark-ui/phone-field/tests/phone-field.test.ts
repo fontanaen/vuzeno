@@ -10,5 +10,8 @@ describe("PhoneField", () => {
     await type("0612345678");
     await expect(page.getByRole("status")).toHaveText("+33612345678");
     await expect(input).toHaveValue("+33 6 12 34 56 78");
+    await type("a");
+    await page.evaluate(() => window.testPage.nextFrames());
+    await expect(input).toHaveValue("+33 6 12 34 56 78");
   });
 });
