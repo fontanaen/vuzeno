@@ -3,7 +3,7 @@ import { ark } from "@ark-ui/vue";
 import { type FieldInputProps, useFieldContext } from "@ark-ui/vue/field";
 import { reactiveOmit } from "@vueuse/core";
 import { cn } from "cn";
-import { computed, type HTMLAttributes } from "vue";
+import { computed, type HTMLAttributes, mergeProps } from "vue";
 import { type InputVariantsProps, inputVariants } from "../input";
 
 // Vue's `autocomplete` union is too large for TypeScript to expand through `defineProps` (TS2590).
@@ -13,21 +13,24 @@ interface NativeInputProps {
 
 interface Props extends Omit<FieldInputProps, "size" | "autocomplete">, /* @vue-ignore */ NativeInputProps, InputVariantsProps {
   class?: HTMLAttributes["class"];
-  modelValue?: string | number;
   defaultValue?: string | number;
 }
 
-const props = defineProps<Props>();
-const emits = defineEmits<(e: "update:modelValue", payload: string | number) => void>();
+const modelValue = defineModel<string | number>({ default: (props) => props.defaultValue! });
 
-const inputProps = reactiveOmit(props, "class", "size", "modelValue", "defaultValue");
+const props = defineProps<Props>();
+
+// The template merges $attrs itself: an input listener that rewrites the text has to run before the model reads it.
+defineOptions({ inheritAttrs: false });
+
+const inputProps = reactiveOmit(props, "class", "size", "defaultValue");
 
 const field = useFieldContext();
 
 const delegatedProps = computed(() => {
   const context = field?.value.getInputProps();
   return {
-    value: props.modelValue ?? props.defaultValue,
+    value: modelValue.value,
     ...context,
     ...inputProps,
   };
@@ -36,9 +39,9 @@ const delegatedProps = computed(() => {
 
 <template>
   <ark.input
-    v-bind="delegatedProps"
+    v-bind="mergeProps(delegatedProps, { 'data-slot': 'field-input' }, $attrs)"
     :class="cn(inputVariants({ size: props.size }), props.class)"
-    data-slot="field-input"
+    @input="modelValue = ($event.target as HTMLInputElement).value"
   >
     <slot />
   </ark.input>

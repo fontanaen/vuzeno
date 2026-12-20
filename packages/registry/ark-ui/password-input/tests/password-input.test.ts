@@ -17,13 +17,15 @@ describe("PasswordInput", () => {
     await expect.element(input).toHaveAttribute("type", "password");
   });
 
-  // Input binds `value: undefined`, which Vue applies again on each render and so empties the field.
-  it.fails("keeps the password when it is revealed", async () => {
+  it("keeps the password when it is revealed and hidden", async () => {
     await render(Basic);
     const input = page.getByPlaceholder("Enter your password");
     await input.fill("secret");
     await page.getByRole("button").click();
     await expect.element(input).toHaveAttribute("type", "text");
-    expect((input.element() as HTMLInputElement).value).toBe("secret");
+    await expect.element(input).toHaveValue("secret");
+    await page.getByRole("button").click();
+    await expect.element(input).toHaveAttribute("type", "password");
+    await expect.element(input).toHaveValue("secret");
   });
 });
