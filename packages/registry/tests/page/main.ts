@@ -67,15 +67,31 @@ async function mount(component: Component) {
   await nextFrames();
 }
 
-/** Waits for the images too: an avatar or a cropper renders something else once its image has loaded. */
+/** Under load, 2 gave a wrong result in 3% of the checks of the scroll areas, and 3 in none. */
+const QUIET_FRAMES = 4;
+/** For the examples that never stop changing, such as a running timer. */
+const MAX_FRAMES = 30;
+
+/**
+ * Waits until the page stops changing. Zag measures the component and updates its attributes a few frames after the mount,
+ * and an avatar or a cropper renders something else once its image has loaded. On a busy machine, axe would run before that.
+ */
 async function settle() {
-  await nextFrames();
-  const loading = [...document.images].filter((image) => !image.complete);
-  if (loading.length === 0) {
-    return;
+  let quietFrames = 0;
+  const observer = new MutationObserver(() => {
+    quietFrames = 0;
+  });
+  observer.observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
+  for (let frame = 0; quietFrames < QUIET_FRAMES && frame < MAX_FRAMES; ) {
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    if ([...document.images].every((image) => image.complete)) {
+      quietFrames++;
+      frame++;
+    } else {
+      quietFrames = 0;
+    }
   }
-  await Promise.all(loading.map((image) => new Promise((resolve) => ["load", "error"].forEach((event) => void image.addEventListener(event, resolve, { once: true })))));
-  await nextFrames();
+  observer.disconnect();
 }
 
 /** Keeps the message and drops what changes between runs: the component trace and the props it prints. */
