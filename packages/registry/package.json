@@ -19,7 +19,7 @@
   "dependencies": {
     "@ark-ui/vue": "catalog:",
     "@internationalized/date": "catalog:",
-    "@lucide/vue": "^1.17.0",
+    "@lucide/vue": "^1.94.0",
     "@vueuse/core": "catalog:",
     "@vuzeno/ui": "workspace:*",
     "@zag-js/anatomy": "1.49.2",
